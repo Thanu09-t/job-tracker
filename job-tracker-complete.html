@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Notification Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           JOB NOTIFICATION TRACKER - WITH DATA
+           Premium SaaS Application
+           ============================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-background: #F7F6F3;
+            --color-surface: #FFFFFF;
+            --color-text-primary: #111111;
+            --color-accent: #8B0000;
+            --color-text-muted: #666666;
+            --color-border: #D4D2CC;
+            --color-success: #2D5016;
+            
+            --font-serif: 'Crimson Pro', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 64px;
+            
+            --border-radius: 2px;
+            --transition-speed: 180ms;
+            --transition-timing: ease-in-out;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--color-text-primary);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+        }
+
+        /* === TOP NAVIGATION === */
+        .top-nav {
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-nav__container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .top-nav__brand {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--color-text-primary);
+            cursor: pointer;
+        }
+
+        .top-nav__links {
+            display: flex;
+            gap: var(--space-lg);
+        }
+
+        .top-nav__link {
+            background: none;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            cursor: pointer;
+            padding: 8px 0;
+            position: relative;
+            transition: color var(--transition-speed) var(--transition-timing);
+            font-family: var(--font-sans);
+        }
+
+        .top-nav__link:hover {
+            color: var(--color-accent);
+        }
+
+        .top-nav__link--active {
+            color: var(--color-accent);
+        }
+
+        .top-nav__link--active::after {
+            content: '';
+            position: absolute;
+            bottom: -17px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--color-accent);
+        }
+
+        .top-nav__hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--color-text-primary);
+        }
+
+        .top-nav__mobile-menu {
+            display: none;
+            background-color: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-sm) var(--space-lg);
+        }
+
+        .top-nav__mobile-menu--open {
+            display: block;
+        }
+
+        .top-nav__mobile-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            cursor: pointer;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-background);
+            font-family: var(--font-sans);
+        }
+
+        .top-nav__mobile-link--active {
+            color: var(--color-accent);
+        }
+
+        /* === HERO === */
+        .hero {
+            min-height: calc(100vh - 64px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-xl) var(--space-lg);
+        }
+
+        .hero__content {
+            max-width: 720px;
+            text-align: center;
+        }
+
+        .hero__headline {
+            font-family: var(--font-serif);
+            font-size: 56px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero__subtext {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-xl);
+        }
+
+        .hero__cta {
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 17px;
+            font-weight: 500;
+            background-color: var(--color-accent);
+            color: var(--color-surface);
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color var(--transition-speed) var(--transition-timing);
+            font-family: var(--font-sans);
+        }
+
+        .hero__cta:hover {
+            background-color: #6D0000;
+        }
+
+        /* === PAGE CONTAINER === */
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-xl) var(--space-lg);
+        }
+
+        .page-header {
+            margin-bottom: var(--space-lg);
+        }
+
+        .page-header__title {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-sm);
+        }
+
+        .page-header__subtitle {
+            font-size: 17px;
+            color: var(--color-text-muted);
+        }
+
+        /* === FILTER BAR === */
+        .filter-bar {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+        }
+
+        .filter-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-input {
+            padding: 10px 12px;
+            font-size: 14px;
+            font-family: var(--font-sans);
+            color: var(--color-text-primary);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--color-text-primary);
+        }
+
+        /* === JOB GRID === */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: var(--space-md);
+        }
+
+        /* === JOB CARD === */
+        .job-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-md);
+            transition: border-color var(--transition-speed) var(--transition-timing);
+        }
+
+        .job-card:hover {
+            border-color: var(--color-text-primary);
+        }
+
+        .job-card__header {
+            margin-bottom: var(--space-sm);
+        }
+
+        .job-card__title {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            line-height: 1.3;
+        }
+
+        .job-card__company {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-muted);
+        }
+
+        .job-card__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        .job-card__meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .job-card__salary {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-bottom: var(--space-sm);
+        }
+
+        .job-card__footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--space-sm);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .job-card__badges {
+            display: flex;
+            gap: var(--space-xs);
+        }
+
+        .badge {
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--color-border);
+        }
+
+        .badge--linkedin { background-color: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+        .badge--naukri { background-color: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+        .badge--indeed { background-color: #F0FDF4; color: #166534; border-color: #BBF7D0; }
+        .badge--success-strong { background-color: #F0FDF4; color: #166534; border-color: #BBF7D0; font-weight: 600; }
+        .badge--warning { background-color: #FEF9E7; color: #92400E; border-color: #FDE68A; font-weight: 600; }
+        .badge--neutral { background-color: #F3F4F6; color: #4B5563; border-color: #D1D5DB; }
+        .badge--subtle { background-color: #FAFAF9; color: #9CA3AF; border-color: #E5E7EB; }
+
+        /* Status Badges */
+        .badge--not-applied { background-color: #F3F4F6; color: #6B7280; border-color: #D1D5DB; }
+        .badge--applied { background-color: #DBEAFE; color: #1E40AF; border-color: #93C5FD; font-weight: 600; }
+        .badge--rejected { background-color: #FEE2E2; color: #991B1B; border-color: #FCA5A5; font-weight: 600; }
+        .badge--selected { background-color: #D1FAE5; color: #065F46; border-color: #6EE7B7; font-weight: 600; }
+
+        /* === TOAST NOTIFICATION === */
+        .toast {
+            position: fixed;
+            bottom: var(--space-lg);
+            right: var(--space-lg);
+            background-color: var(--color-text-primary);
+            color: var(--color-surface);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all var(--transition-speed) var(--transition-timing);
+            z-index: 1000;
+        }
+
+        .toast--show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* === STATUS BUTTON GROUP === */
+        .status-group {
+            margin-top: var(--space-sm);
+            padding-top: var(--space-sm);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .status-group__label {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .status-buttons {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .status-button {
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--color-border);
+            background-color: var(--color-surface);
+            cursor: pointer;
+            transition: all var(--transition-speed) var(--transition-timing);
+            font-family: var(--font-sans);
+        }
+
+        .status-button:hover {
+            border-color: var(--color-text-primary);
+        }
+
+        .status-button--active {
+            border-color: transparent;
+        }
+
+        .status-button--not-applied.status-button--active {
+            background-color: #F3F4F6;
+            color: #6B7280;
+            border-color: #D1D5DB;
+        }
+
+        .status-button--applied.status-button--active {
+            background-color: #DBEAFE;
+            color: #1E40AF;
+            border-color: #93C5FD;
+        }
+
+        .status-button--rejected.status-button--active {
+            background-color: #FEE2E2;
+            color: #991B1B;
+            border-color: #FCA5A5;
+        }
+
+        .status-button--selected.status-button--active {
+            background-color: #D1FAE5;
+            color: #065F46;
+            border-color: #6EE7B7;
+        }
+
+        .job-card__time {
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+
+        .job-card__actions {
+            display: flex;
+            gap: var(--space-xs);
+            margin-top: var(--space-sm);
+        }
+
+        /* === BUTTONS === */
+        .button {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all var(--transition-speed) var(--transition-timing);
+            font-family: var(--font-sans);
+        }
+
+        .button--primary {
+            background-color: var(--color-accent);
+            color: var(--color-surface);
+            border-color: var(--color-accent);
+        }
+
+        .button--primary:hover {
+            background-color: #6D0000;
+        }
+
+        .button--secondary {
+            background-color: transparent;
+            color: var(--color-text-primary);
+            border-color: var(--color-border);
+        }
+
+        .button--secondary:hover {
+            border-color: var(--color-text-primary);
+        }
+
+        .button--success {
+            background-color: var(--color-success);
+            color: var(--color-surface);
+            border-color: var(--color-success);
+        }
+
+        .button--small {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        /* === MODAL === */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+        }
+
+        .modal-overlay--open {
+            display: flex;
+        }
+
+        .modal {
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius);
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: var(--space-lg);
+        }
+
+        .modal__header {
+            margin-bottom: var(--space-md);
+        }
+
+        .modal__title {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .modal__company {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--color-text-muted);
+        }
+
+        .modal__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin: var(--space-md) 0;
+            padding: var(--space-md) 0;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            font-size: 15px;
+        }
+
+        .modal__section {
+            margin-bottom: var(--space-md);
+        }
+
+        .modal__section-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: var(--space-xs);
+        }
+
+        .modal__description {
+            line-height: 1.7;
+            color: var(--color-text-muted);
+        }
+
+        .modal__skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+        }
+
+        .skill-tag {
+            padding: 6px 12px;
+            background-color: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            font-size: 13px;
+        }
+
+        .modal__actions {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+
+        /* === EMPTY STATE === */
+        .empty-state {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-xl);
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-state__icon {
+            font-size: 64px;
+            margin-bottom: var(--space-md);
+            opacity: 0.2;
+        }
+
+        .empty-state__title {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+
+        .empty-state__description {
+            font-size: 17px;
+            color: var(--color-text-muted);
+            max-width: 480px;
+            margin: 0 auto var(--space-md);
+            line-height: 1.7;
+        }
+
+        /* === SETTINGS FORM === */
+        .settings-form {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-xl);
+            max-width: 720px;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: var(--space-xs);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            font-family: var(--font-sans);
+            color: var(--color-text-primary);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-text-primary);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            font-family: var(--font-sans);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+        }
+
+        .form-hint {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            margin-top: var(--space-xs);
+        }
+
+        .form-actions {
+            margin-top: var(--space-xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        /* === PROOF CHECKLIST === */
+        .proof-checklist {
+            display: grid;
+            gap: var(--space-md);
+        }
+
+        .proof-item {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-md);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+
+        .proof-item__checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-border);
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .proof-item__content {
+            flex: 1;
+        }
+
+        .proof-item__label {
+            font-weight: 500;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .proof-item__description {
+            font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        /* === TEST CHECKLIST === */
+        .test-checklist {
+            display: grid;
+            gap: var(--space-sm);
+        }
+
+        .test-item {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-md);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            transition: border-color var(--transition-speed) var(--transition-timing);
+        }
+
+        .test-item:hover {
+            border-color: var(--color-text-primary);
+        }
+
+        .test-item__checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .test-item__checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-border);
+            border-radius: 2px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all var(--transition-speed) var(--transition-timing);
+            position: relative;
+            background-color: var(--color-surface);
+        }
+
+        .test-item__checkbox--checked {
+            background-color: var(--color-success);
+            border-color: var(--color-success);
+        }
+
+        .test-item__checkbox--checked::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .test-item__content {
+            flex: 1;
+        }
+
+        .test-item__label {
+            font-weight: 500;
+            font-size: 15px;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .test-item__how-to {
+            font-size: 13px;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+            background-color: var(--color-background);
+            padding: var(--space-xs);
+            border-radius: var(--border-radius);
+            margin-top: 4px;
+        }
+
+        .test-progress {
+            background-color: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-lg);
+            text-align: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .test-progress__score {
+            font-family: var(--font-serif);
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+
+        .test-progress__score--complete {
+            color: var(--color-success);
+        }
+
+        .test-progress__score--incomplete {
+            color: var(--color-accent);
+        }
+
+        .test-progress__label {
+            font-size: 17px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .test-progress__warning {
+            background-color: #FEF9E7;
+            border: 1px solid #FDE68A;
+            border-radius: var(--border-radius);
+            padding: var(--space-sm) var(--space-md);
+            font-size: 14px;
+            color: #92400E;
+            display: inline-block;
+        }
+
+        .ship-locked {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .ship-locked-banner {
+            background-color: #FEE2E2;
+            border: 1px solid #FCA5A5;
+            border-radius: var(--border-radius);
+            padding: var(--space-lg);
+            text-align: center;
+        }
+
+        .ship-locked-banner__icon {
+            font-size: 48px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .ship-locked-banner__title {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 600;
+            color: #991B1B;
+            margin-bottom: var(--space-xs);
+        }
+
+        .ship-locked-banner__message {
+            font-size: 15px;
+            color: #991B1B;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .top-nav__links { display: none; }
+            .top-nav__hamburger { display: block; }
+            .hero__headline { font-size: 38px; }
+            .hero__subtext { font-size: 17px; }
+            .page-header__title { font-size: 32px; }
+            .jobs-grid { grid-template-columns: 1fr; }
+            .filter-row { grid-template-columns: 1fr; }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <!-- TOP NAVIGATION -->
+    <nav class="top-nav">
+        <div class="top-nav__container">
+            <div class="top-nav__brand" onclick="navigateTo('/')">Job Notification Tracker</div>
+            
+            <div class="top-nav__links">
+                <button class="top-nav__link" data-route="/dashboard">Dashboard</button>
+                <button class="top-nav__link" data-route="/saved">Saved</button>
+                <button class="top-nav__link" data-route="/digest">Digest</button>
+                <button class="top-nav__link" data-route="/settings">Settings</button>
+                <button class="top-nav__link" data-route="/proof">Proof</button>
+            </div>
+
+            <button class="top-nav__hamburger" id="hamburger">☰</button>
+        </div>
+
+        <div class="top-nav__mobile-menu" id="mobileMenu">
+            <button class="top-nav__mobile-link" data-route="/dashboard">Dashboard</button>
+            <button class="top-nav__mobile-link" data-route="/saved">Saved</button>
+            <button class="top-nav__mobile-link" data-route="/digest">Digest</button>
+            <button class="top-nav__mobile-link" data-route="/settings">Settings</button>
+            <button class="top-nav__mobile-link" data-route="/proof">Proof</button>
+        </div>
+    </nav>
+
+    <!-- ROUTE CONTENT -->
+    <div id="routeContent"></div>
+
+    <!-- JOB DETAIL MODAL -->
+    <div class="modal-overlay" id="jobModal">
+        <div class="modal" id="modalContent"></div>
+    </div>
+
+    <script>
+        // ============================================
+        // JOB DATA - 60 REALISTIC INDIAN TECH JOBS
+        // ============================================
+
+        const jobsData = [
+            // Infosys
+            { id: 1, title: "Graduate Engineer Trainee", company: "Infosys", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Java", "Python", "SQL"], source: "Naukri", postedDaysAgo: 2, salaryRange: "3.5–5 LPA", applyUrl: "https://careers.infosys.com/apply", description: "Join our flagship training program for fresh graduates. Work on live projects after comprehensive training. Excellent learning environment with mentorship from senior engineers. Multiple domains to explore including fintech and healthcare." },
+            { id: 2, title: "System Engineer Trainee", company: "Infosys", location: "Pune", mode: "Onsite", experience: "Fresher", skills: ["C++", "Data Structures", "Algorithms"], source: "LinkedIn", postedDaysAgo: 1, salaryRange: "3.5–5 LPA", applyUrl: "https://linkedin.com/jobs/infosys", description: "Entry-level position for engineering graduates. Hands-on training in software development lifecycle. Opportunity to work with global clients. Strong foundation building program with career growth path." },
+            
+            // TCS
+            { id: 3, title: "Assistant System Engineer", company: "TCS", location: "Hyderabad", mode: "Onsite", experience: "Fresher", skills: ["Java", "JavaScript", "HTML/CSS"], source: "Indeed", postedDaysAgo: 3, salaryRange: "3.2–4.5 LPA", applyUrl: "https://careers.tcs.com/graduate", description: "Looking for bright minds to join our development teams. Work on cutting-edge technologies across industries. Comprehensive training and certification programs included. Great work-life balance and employee benefits." },
+            { id: 4, title: "Java Developer", company: "TCS", location: "Chennai", mode: "Hybrid", experience: "1-3", skills: ["Java", "Spring Boot", "Microservices", "REST API"], source: "Naukri", postedDaysAgo: 5, salaryRange: "6–9 LPA", applyUrl: "https://naukri.com/tcs-java", description: "Seeking experienced Java developers for enterprise application development. Work with Fortune 500 clients on mission-critical systems. Modern tech stack with cloud technologies. Flexible hybrid work model." },
+            
+            // Wipro
+            { id: 5, title: "Project Engineer - Fresher", company: "Wipro", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Python", "Django", "PostgreSQL"], source: "LinkedIn", postedDaysAgo: 1, salaryRange: "3.8–5.2 LPA", applyUrl: "https://careers.wipro.com/freshers", description: "Kickstart your career with one of India's top IT companies. Work on diverse projects spanning multiple domains. Structured learning path with global exposure. Competitive compensation and benefits package." },
+            { id: 6, title: "Frontend Developer", company: "Wipro", location: "Noida", mode: "Hybrid", experience: "1-3", skills: ["React", "TypeScript", "Redux", "CSS"], source: "Indeed", postedDaysAgo: 4, salaryRange: "7–11 LPA", applyUrl: "https://wipro.com/careers/frontend", description: "Build modern, responsive web applications for global clients. Work with latest frontend frameworks and tools. Collaborative environment with cross-functional teams. Hybrid work policy with flexibility." },
+            
+            // Accenture
+            { id: 7, title: "Application Development Associate", company: "Accenture", location: "Mumbai", mode: "Onsite", experience: "Fresher", skills: ["JavaScript", "Node.js", "MongoDB"], source: "Naukri", postedDaysAago: 2, salaryRange: "4–5.5 LPA", applyUrl: "https://accenture.com/careers/entry", description: "Join our innovative development team working on digital transformation projects. Training in latest technologies provided. Work with Fortune 100 companies. Fast-track career progression opportunities available." },
+            { id: 8, title: "Full Stack Developer", company: "Accenture", location: "Bengaluru", mode: "Hybrid", experience: "1-3", skills: ["React", "Node.js", "MongoDB", "AWS"], source: "LinkedIn", postedDaysAgo: 6, salaryRange: "8–12 LPA", applyUrl: "https://linkedin.com/jobs/accenture-fullstack", description: "End-to-end application development for enterprise clients. Modern tech stack including cloud platforms. Agile development methodology. Excellent learning and growth opportunities." },
+            
+            // Capgemini
+            { id: 9, title: "Analyst Trainee", company: "Capgemini", location: "Pune", mode: "Onsite", experience: "Fresher", skills: ["Java", "SQL", "Spring"], source: "Indeed", postedDaysAgo: 3, salaryRange: "3.6–5 LPA", applyUrl: "https://capgemini.com/careers/analyst", description: "Graduate training program with hands-on project experience. Work on digital solutions for global brands. Comprehensive onboarding and skill development. International exposure and travel opportunities." },
+            { id: 10, title: "React Developer", company: "Capgemini", location: "Chennai", mode: "Hybrid", experience: "1-3", skills: ["React", "Redux", "JavaScript", "REST"], source: "Naukri", postedDaysAgo: 7, salaryRange: "6.5–10 LPA", applyUrl: "https://naukri.com/capgemini-react", description: "Build scalable frontend applications using modern frameworks. Collaborate with UX designers and backend teams. Agile environment with continuous learning. Hybrid working model with flexibility." },
+            
+            // Cognizant
+            { id: 11, title: "Programmer Analyst Trainee", company: "Cognizant", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Python", "Data Structures", "Algorithms"], source: "LinkedIn", postedDaysAgo: 2, salaryRange: "4–5.8 LPA", applyUrl: "https://careers.cognizant.com/pat", description: "Comprehensive training program for engineering graduates. Work on live projects from day one. Mentorship from industry experts. Clear career progression path with regular skill assessments." },
+            { id: 12, title: "Backend Developer", company: "Cognizant", location: "Hyderabad", mode: "Hybrid", experience: "1-3", skills: ["Java", "Spring Boot", "MySQL", "Kafka"], source: "Indeed", postedDaysAgo: 5, salaryRange: "7–10 LPA", applyUrl: "https://cognizant.com/jobs/backend", description: "Design and develop scalable backend systems. Work with microservices architecture and cloud technologies. Collaborative team environment. Flexible work arrangements available." },
+            
+            // IBM
+            { id: 13, title: "Associate System Engineer", company: "IBM", location: "Bengaluru", mode: "Hybrid", experience: "Fresher", skills: ["Java", "Python", "Cloud"], source: "Naukri", postedDaysAgo: 4, salaryRange: "4.2–6 LPA", applyUrl: "https://ibm.com/careers/freshers", description: "Join IBM's technology consulting practice. Work on enterprise solutions using cutting-edge tech. Extensive training and certification opportunities. Global work environment with diverse projects." },
+            { id: 14, title: "Cloud Developer", company: "IBM", location: "Pune", mode: "Hybrid", experience: "1-3", skills: ["AWS", "Python", "Docker", "Kubernetes"], source: "LinkedIn", postedDaysAgo: 8, salaryRange: "9–14 LPA", applyUrl: "https://linkedin.com/jobs/ibm-cloud", description: "Build cloud-native applications on AWS and IBM Cloud. Work with containerization and orchestration tools. Exciting projects with enterprise clients. Continuous learning culture." },
+            
+            // Oracle
+            { id: 15, title: "Software Developer Trainee", company: "Oracle", location: "Hyderabad", mode: "Onsite", experience: "Fresher", skills: ["Java", "SQL", "PL/SQL"], source: "Indeed", postedDaysAgo: 3, salaryRange: "4.5–6.5 LPA", applyUrl: "https://oracle.com/careers/trainee", description: "Work on Oracle's flagship database and cloud products. Structured training with senior developers. Opportunity to work on products used by millions worldwide. Excellent compensation and stock options." },
+            { id: 16, title: "Java Backend Engineer", company: "Oracle", location: "Bengaluru", mode: "Hybrid", experience: "1-3", skills: ["Java", "Spring", "Oracle DB", "REST"], source: "Naukri", postedDaysAgo: 6, salaryRange: "10–15 LPA", applyUrl: "https://naukri.com/oracle-java", description: "Develop enterprise-grade backend solutions for Oracle Cloud. Work with modern Java frameworks and cloud technologies. Competitive compensation with stock benefits. Global team collaboration." },
+            
+            // Amazon
+            { id: 17, title: "SDE Intern", company: "Amazon", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Java", "Data Structures", "Algorithms", "Problem Solving"], source: "LinkedIn", postedDaysAgo: 1, salaryRange: "₹35k–₹50k/month Internship", applyUrl: "https://amazon.jobs/intern-sde", description: "Six-month internship program with potential for full-time conversion. Work on real production systems at scale. Mentorship from senior engineers. Challenging projects with massive impact." },
+            { id: 18, title: "Software Development Engineer I", company: "Amazon", location: "Hyderabad", mode: "Onsite", experience: "0-1", skills: ["Java", "AWS", "Distributed Systems", "Design Patterns"], source: "Indeed", postedDaysAgo: 2, salaryRange: "15–22 LPA", applyUrl: "https://amazon.jobs/sde1", description: "Build scalable distributed systems serving millions of customers. Work with cutting-edge AWS technologies. High ownership and impact. Excellent growth opportunities and compensation." },
+            
+            // Flipkart
+            { id: 19, title: "Software Engineer Intern", company: "Flipkart", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Python", "Java", "Data Structures"], source: "Naukri", postedDaysAgo: 2, salaryRange: "₹40k–₹60k/month Internship", applyUrl: "https://flipkart.com/careers/intern", description: "Work on India's largest e-commerce platform. Real projects with measurable impact. Collaborative startup culture within large organization. Strong possibility of full-time offer post internship." },
+            { id: 20, title: "Backend Engineer", company: "Flipkart", location: "Bengaluru", mode: "Hybrid", experience: "1-3", skills: ["Java", "Microservices", "Kafka", "Redis"], source: "LinkedIn", postedDaysAgo: 4, salaryRange: "18–28 LPA", applyUrl: "https://linkedin.com/jobs/flipkart-backend", description: "Design and build microservices powering Flipkart's platform. Work at massive scale with millions of transactions daily. Modern tech stack and architecture. Competitive compensation with ESOPs." },
+            
+            // Swiggy
+            { id: 21, title: "Frontend Engineer Intern", company: "Swiggy", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["React", "JavaScript", "HTML/CSS"], source: "Indeed", postedDaysAgo: 3, salaryRange: "₹30k–₹45k/month Internship", applyUrl: "https://swiggy.com/careers/intern", description: "Build user-facing features for millions of food delivery users. Work with React and modern frontend tools. Fast-paced startup environment. Learn from experienced product engineers." },
+            { id: 22, title: "Full Stack Developer", company: "Swiggy", location: "Bengaluru", mode: "Hybrid", experience: "1-3", skills: ["React", "Node.js", "Python", "PostgreSQL"], source: "Naukri", postedDaysAgo: 5, salaryRange: "15–24 LPA", applyUrl: "https://naukri.com/swiggy-fullstack", description: "End-to-end ownership of features across web and mobile platforms. Impact millions of users daily. Dynamic startup culture with rapid growth. Stock options and competitive pay." },
+            
+            // Razorpay
+            { id: 23, title: "Software Engineer Intern", company: "Razorpay", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Go", "Python", "SQL"], source: "LinkedIn", postedDaysAgo: 1, salaryRange: "₹50k–₹70k/month Internship", applyUrl: "https://razorpay.com/careers/intern", description: "Work on India's leading payment gateway infrastructure. Solve complex fintech problems at scale. Mentorship from world-class engineers. High conversion rate to full-time roles." },
+            { id: 24, title: "Backend Engineer", company: "Razorpay", location: "Bengaluru", mode: "Onsite", experience: "1-3", skills: ["Go", "Python", "MySQL", "Microservices"], source: "Indeed", postedDaysAgo: 3, salaryRange: "20–32 LPA", applyUrl: "https://razorpay.com/jobs/backend", description: "Build robust payment systems handling billions in transactions. Modern tech stack with Go and microservices. High-growth fintech startup. Excellent compensation and learning opportunities." },
+            
+            // PhonePe
+            { id: 25, title: "SDE Intern", company: "PhonePe", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Java", "Kotlin", "Android"], source: "Naukri", postedDaysAgo: 2, salaryRange: "₹45k–₹65k/month Internship", applyUrl: "https://phonepe.com/careers/intern", description: "Work on India's most popular payment app. Mobile development for millions of daily users. Learn from tech leaders in fintech. Strong culture of innovation and ownership." },
+            { id: 26, title: "Software Engineer", company: "PhonePe", location: "Bengaluru", mode: "Onsite", experience: "1-3", skills: ["Java", "Spring Boot", "Kafka", "Redis"], source: "LinkedIn", postedDaysAgo: 4, salaryRange: "22–35 LPA", applyUrl: "https://linkedin.com/jobs/phonepe-sde", description: "Scale payment infrastructure serving 400M+ users. Work with distributed systems and high-throughput architecture. Collaborative engineering culture. Competitive compensation with ESOPs." },
+            
+            // Paytm
+            { id: 27, title: "Graduate Trainee Engineer", company: "Paytm", location: "Noida", mode: "Onsite", experience: "Fresher", skills: ["Java", "Python", "MySQL"], source: "Indeed", postedDaysAgo: 3, salaryRange: "4.5–6.5 LPA", applyUrl: "https://paytm.com/careers/trainee", description: "Join one of India's largest fintech platforms. Work across payments, banking, and commerce domains. Structured learning program with hands-on projects. Fast-paced work environment." },
+            { id: 28, title: "Backend Developer", company: "Paytm", location: "Noida", mode: "Hybrid", experience: "1-3", skills: ["Java", "Spring", "MongoDB", "Redis"], source: "Naukri", postedDaysAgo: 6, salaryRange: "12–20 LPA", applyUrl: "https://naukri.com/paytm-backend", description: "Build scalable backend services for payment and financial products. Work with microservices and cloud infrastructure. Solve challenging technical problems. Good work-life balance with hybrid model." },
+            
+            // Zoho
+            { id: 29, title: "Software Trainee", company: "Zoho", location: "Chennai", mode: "Onsite", experience: "Fresher", skills: ["C", "Java", "Data Structures"], source: "LinkedIn", postedDaysAgo: 2, salaryRange: "3.5–5 LPA", applyUrl: "https://zoho.com/careers/trainee", description: "Intensive training program focusing on fundamentals and problem-solving. Work on enterprise SaaS products. Strong emphasis on engineering excellence. Long-term career growth with Zoho University support." },
+            { id: 30, title: "Full Stack Engineer", company: "Zoho", location: "Chennai", mode: "Onsite", experience: "1-3", skills: ["JavaScript", "Java", "SQL", "HTML/CSS"], source: "Indeed", postedDaysAgo: 5, salaryRange: "8–13 LPA", applyUrl: "https://zoho.com/jobs/fullstack", description: "Develop features for Zoho's suite of business applications. End-to-end ownership from design to deployment. Product-focused development culture. Excellent work-life balance." },
+            
+            // Freshworks
+            { id: 31, title: "Software Engineer Intern", company: "Freshworks", location: "Chennai", mode: "Onsite", experience: "Fresher", skills: ["Ruby", "JavaScript", "PostgreSQL"], source: "Naukri", postedDaysAgo: 1, salaryRange: "₹35k–₹50k/month Internship", applyUrl: "https://freshworks.com/careers/intern", description: "Work on cloud-based customer engagement software. Real-world projects with production impact. Mentorship from senior engineers. Strong conversion to full-time based on performance." },
+            { id: 32, title: "Frontend Developer", company: "Freshworks", location: "Chennai", mode: "Hybrid", experience: "1-3", skills: ["React", "TypeScript", "GraphQL", "CSS"], source: "LinkedIn", postedDaysAgo: 4, salaryRange: "10–16 LPA", applyUrl: "https://linkedin.com/jobs/freshworks-frontend", description: "Build intuitive user interfaces for enterprise SaaS products. Modern frontend stack with React and TypeScript. Collaborative product development. Hybrid work with flexibility." },
+            
+            // Juspay
+            { id: 33, title: "Engineering Intern", company: "Juspay", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Haskell", "Python", "Functional Programming"], source: "Indeed", postedDaysAgo: 2, salaryRange: "₹40k–₹55k/month Internship", applyUrl: "https://juspay.in/careers/intern", description: "Work on payment orchestration platform using functional programming. Exposure to Haskell and advanced programming concepts. Intellectually stimulating environment. High learning curve with excellent mentorship." },
+            { id: 34, title: "Software Engineer", company: "Juspay", location: "Bengaluru", mode: "Onsite", experience: "1-3", skills: ["Haskell", "PureScript", "PostgreSQL", "Functional Programming"], source: "Naukri", postedDaysAgo: 7, salaryRange: "16–25 LPA", applyUrl: "https://naukri.com/juspay-sde", description: "Build reliable payment infrastructure using functional programming paradigms. Work with cutting-edge tech stack. Solve complex distributed systems problems. Competitive compensation and stock options." },
+            
+            // CRED
+            { id: 35, title: "Backend Intern", company: "CRED", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Java", "Kotlin", "PostgreSQL"], source: "LinkedIn", postedDaysAgo: 1, salaryRange: "₹50k–₹75k/month Internship", applyUrl: "https://cred.club/careers/intern", description: "Join India's most premium fintech brand. Work on backend systems for credit card management. High-quality engineering culture. Excellent learning from experienced team members." },
+            { id: 36, title: "Full Stack Engineer", company: "CRED", location: "Bengaluru", mode: "Onsite", experience: "1-3", skills: ["React Native", "Node.js", "PostgreSQL", "Redis"], source: "Indeed", postedDaysAgo: 3, salaryRange: "25–40 LPA", applyUrl: "https://cred.club/jobs/fullstack", description: "Build delightful user experiences across mobile and web. High bar for design and engineering quality. Work with top-tier product and design teams. Industry-leading compensation." },
+            
+            // SAP
+            { id: 37, title: "Associate Developer", company: "SAP", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Java", "SQL", "SAP HANA"], source: "Naukri", postedDaysAgo: 4, salaryRange: "5–7 LPA", applyUrl: "https://sap.com/careers/associate", description: "Work on SAP's enterprise software solutions. Global exposure and training. Comprehensive onboarding program. Work with clients across industries." },
+            { id: 38, title: "ABAP Developer", company: "SAP", location: "Bengaluru", mode: "Hybrid", experience: "1-3", skills: ["ABAP", "SAP Fiori", "SAP HANA", "SQL"], source: "LinkedIn", postedDaysAgo: 8, salaryRange: "9–14 LPA", applyUrl: "https://linkedin.com/jobs/sap-abap", description: "Develop and customize SAP applications using ABAP. Work on enterprise implementations for global clients. Training and certification provided. Hybrid work model available." },
+            
+            // Dell
+            { id: 39, title: "Software Engineer Trainee", company: "Dell", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["C++", "Python", "Linux"], source: "Indeed", postedDaysAgo: 3, salaryRange: "4.2–6 LPA", applyUrl: "https://dell.com/careers/trainee", description: "Work on infrastructure and systems software. Strong focus on fundamentals and system design. Multinational work environment. Good benefits and work culture." },
+            { id: 40, title: "Systems Software Engineer", company: "Dell", location: "Bengaluru", mode: "Hybrid", experience: "1-3", skills: ["C++", "Linux", "Networking", "Storage"], source: "Naukri", postedDaysAgo: 6, salaryRange: "10–15 LPA", applyUrl: "https://naukri.com/dell-systems", description: "Develop systems software for Dell's infrastructure products. Low-level programming and performance optimization. Work with global engineering teams. Hybrid work flexibility." },
+            
+            // Startup Jobs
+            { id: 41, title: "Junior Full Stack Developer", company: "TechNova Solutions", location: "Pune", mode: "Remote", experience: "0-1", skills: ["MERN Stack", "MongoDB", "Express", "React", "Node.js"], source: "LinkedIn", postedDaysAgo: 2, salaryRange: "5–8 LPA", applyUrl: "https://technova.in/careers", description: "Early-stage startup building B2B SaaS products. High ownership and learning opportunities. Modern tech stack with cloud deployment. Fully remote with quarterly team meetups." },
+            { id: 42, title: "Python Developer - Fresher", company: "DataEdge Analytics", location: "Hyderabad", mode: "Hybrid", experience: "Fresher", skills: ["Python", "Pandas", "NumPy", "SQL"], source: "Naukri", postedDaysAgo: 3, salaryRange: "4–6 LPA", applyUrl: "https://dataedge.io/jobs", description: "Work on data analytics and automation projects. Learn Python programming and data science fundamentals. Growing analytics startup. Hybrid work with flexible hours." },
+            { id: 43, title: "React Developer", company: "CloudCraft Technologies", location: "Bengaluru", mode: "Remote", experience: "1-3", skills: ["React", "Redux", "TypeScript", "Tailwind CSS"], source: "Indeed", postedDaysAgo: 1, salaryRange: "8–14 LPA", applyUrl: "https://cloudcraft.tech/careers", description: "Build cloud management dashboards and tools. Modern frontend development with latest frameworks. Fully remote team with async-first culture. Stock options available." },
+            { id: 44, title: "Backend Engineer", company: "FinNova Services", location: "Mumbai", mode: "Onsite", experience: "1-3", skills: ["Go", "PostgreSQL", "Docker", "AWS"], source: "LinkedIn", postedDaysAgo: 5, salaryRange: "12–18 LPA", applyUrl: "https://linkedin.com/jobs/finnova", description: "Build fintech infrastructure for lending and payments. Work with Go and modern backend technologies. Fast-growing startup with strong funding. Competitive pay and equity." },
+            { id: 45, title: "QA Intern", company: "TestPro Labs", location: "Chennai", mode: "Hybrid", experience: "Fresher", skills: ["Manual Testing", "Selenium", "Java"], source: "Naukri", postedDaysAgo: 2, salaryRange: "₹15k–₹25k/month Internship", applyUrl: "https://testpro.in/intern", description: "Learn software testing and quality assurance. Hands-on experience with automation tools. Structured training program. Potential for full-time role." },
+            { id: 46, title: "DevOps Engineer", company: "InfraScale Systems", location: "Bengaluru", mode: "Remote", experience: "1-3", skills: ["Kubernetes", "Docker", "AWS", "Terraform"], source: "Indeed", postedDaysAgo: 4, salaryRange: "10–16 LPA", applyUrl: "https://infrascale.io/jobs", description: "Manage cloud infrastructure and deployment pipelines. Work with modern DevOps tools and practices. Fully remote with global clients. Learning-focused culture." },
+            { id: 47, title: "Mobile App Developer", company: "AppWorks Studio", location: "Pune", mode: "Hybrid", experience: "1-3", skills: ["React Native", "JavaScript", "Firebase", "REST API"], source: "LinkedIn", postedDaysAgo: 6, salaryRange: "7–12 LPA", applyUrl: "https://appworks.studio/careers", description: "Develop mobile applications for startups and enterprises. Cross-platform development with React Native. Work on diverse projects. Hybrid work model." },
+            { id: 48, title: "Data Analyst Intern", company: "InsightMetrics", location: "Noida", mode: "Onsite", experience: "Fresher", skills: ["Excel", "SQL", "Python", "Tableau"], source: "Naukri", postedDaysAgo: 1, salaryRange: "₹20k–₹30k/month Internship", applyUrl: "https://insightmetrics.co/intern", description: "Work on data analysis and visualization projects. Learn business intelligence tools. Mentorship from senior analysts. Six-month internship with PPO opportunity." },
+            { id: 49, title: "Node.js Developer", company: "APIFirst Technologies", location: "Bengaluru", mode: "Remote", experience: "1-3", skills: ["Node.js", "Express", "MongoDB", "GraphQL"], source: "Indeed", postedDaysAgo: 3, salaryRange: "9–15 LPA", applyUrl: "https://apifirst.tech/jobs", description: "Build RESTful and GraphQL APIs for modern applications. Microservices architecture. Fully remote team across India. Flexible work hours." },
+            { id: 50, title: "Java Developer - Fresher", company: "CodeCraft Solutions", location: "Hyderabad", mode: "Onsite", experience: "Fresher", skills: ["Java", "Spring", "MySQL", "Git"], source: "LinkedIn", postedDaysAgo: 2, salaryRange: "3.5–5 LPA", applyUrl: "https://codecraft.in/freshers", description: "Training-based role for computer science graduates. Work on Java enterprise applications. Structured mentorship program. Good work-life balance." },
+            { id: 51, title: "UI/UX Developer", company: "DesignLab Interactive", location: "Mumbai", mode: "Hybrid", experience: "1-3", skills: ["Figma", "HTML/CSS", "JavaScript", "Adobe XD"], source: "Naukri", postedDaysAgo: 5, salaryRange: "6–10 LPA", applyUrl: "https://designlab.studio/careers", description: "Create beautiful user interfaces and experiences. Work with designers and product teams. Focus on usability and aesthetics. Hybrid work with creative freedom." },
+            { id: 52, title: "Python Backend Engineer", company: "ScaleTech Innovations", location: "Bengaluru", mode: "Remote", experience: "1-3", skills: ["Python", "FastAPI", "PostgreSQL", "Redis"], source: "Indeed", postedDaysAgo: 4, salaryRange: "11–17 LPA", applyUrl: "https://scaletech.io/backend", description: "Build high-performance backend systems with Python. Modern async frameworks and cloud deployment. Fully remote with international clients. Stock options and bonuses." },
+            { id: 53, title: "Automation Tester", company: "QualityFirst Labs", location: "Chennai", mode: "Hybrid", experience: "1-3", skills: ["Selenium", "Java", "TestNG", "Jenkins"], source: "LinkedIn", postedDaysAgo: 7, salaryRange: "5–8 LPA", applyUrl: "https://qualityfirst.in/jobs", description: "Automate testing for web and mobile applications. Build robust test frameworks. Work with CI/CD pipelines. Hybrid work model." },
+            { id: 54, title: "Graduate Trainee - Software", company: "NexGen IT Services", location: "Pune", mode: "Onsite", experience: "Fresher", skills: ["C", "C++", "Data Structures"], source: "Naukri", postedDaysAgo: 3, salaryRange: "3–4.5 LPA", applyUrl: "https://nexgenit.com/trainee", description: "Entry-level training program for fresh graduates. Focus on programming fundamentals and problem-solving. Supportive learning environment. Onsite work in modern office." },
+            { id: 55, title: "Flutter Developer", company: "MobileFirst Apps", location: "Bengaluru", mode: "Remote", experience: "1-3", skills: ["Flutter", "Dart", "Firebase", "REST API"], source: "Indeed", postedDaysAgo: 2, salaryRange: "8–13 LPA", applyUrl: "https://mobilefirst.app/careers", description: "Develop cross-platform mobile apps with Flutter. Work on consumer and enterprise applications. Fully remote team. Focus on code quality and user experience." },
+            { id: 56, title: "Data Engineer Intern", company: "BigData Solutions", location: "Hyderabad", mode: "Onsite", experience: "Fresher", skills: ["Python", "SQL", "Spark", "Hadoop"], source: "LinkedIn", postedDaysAgo: 1, salaryRange: "₹25k–₹40k/month Internship", applyUrl: "https://bigdata.solutions/intern", description: "Learn data engineering and big data technologies. Work on real data pipelines and ETL processes. Training in Spark and cloud platforms. Six-month internship." },
+            { id: 57, title: "Angular Developer", company: "WebTech Enterprises", location: "Noida", mode: "Hybrid", experience: "1-3", skills: ["Angular", "TypeScript", "RxJS", "NgRx"], source: "Naukri", postedDaysAgo: 6, salaryRange: "7–11 LPA", applyUrl: "https://webtech.in/angular", description: "Build enterprise web applications using Angular framework. Work with large codebases and modern patterns. Hybrid work with flexible schedule. Good compensation and benefits." },
+            { id: 58, title: "ML Engineer Intern", company: "AI Ventures", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Python", "TensorFlow", "Machine Learning", "NumPy"], source: "Indeed", postedDaysAgo: 2, salaryRange: "₹30k–₹45k/month Internship", applyUrl: "https://aiventures.co/intern", description: "Work on machine learning projects and models. Learn ML algorithms and deep learning. Hands-on experience with real datasets. Research-oriented environment." },
+            { id: 59, title: "PHP Developer", company: "WebCraft Studios", location: "Mumbai", mode: "Hybrid", experience: "1-3", skills: ["PHP", "Laravel", "MySQL", "JavaScript"], source: "LinkedIn", postedDaysAgo: 8, salaryRange: "6–9 LPA", applyUrl: "https://webcraft.studio/php", description: "Develop web applications using PHP and Laravel framework. Work on client projects across industries. Collaborative team environment. Hybrid work arrangement." },
+            { id: 60, title: "Security Engineer Intern", company: "SecureNet Solutions", location: "Bengaluru", mode: "Onsite", experience: "Fresher", skills: ["Cybersecurity", "Networking", "Linux", "Python"], source: "Naukri", postedDaysAgo: 3, salaryRange: "₹20k–₹35k/month Internship", applyUrl: "https://securenet.io/intern", description: "Learn cybersecurity and penetration testing. Work on security assessments and vulnerability scanning. Training in ethical hacking tools. Potential for full-time conversion." }
+        ];
+
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+
+        let currentRoute = '/';
+        let filteredJobs = [...jobsData];
+        let savedJobIds = JSON.parse(localStorage.getItem('savedJobs') || '[]');
+        let userPreferences = JSON.parse(localStorage.getItem('jobTrackerPreferences') || 'null');
+        let jobStatuses = JSON.parse(localStorage.getItem('jobTrackerStatus') || '{}');
+        let statusHistory = JSON.parse(localStorage.getItem('jobTrackerStatusHistory') || '[]');
+        let testChecklist = JSON.parse(localStorage.getItem('jobTrackerTestChecklist') || '{}');
+        let showOnlyMatches = false;
+        let currentDigest = null;
+        let currentFilters = {
+            keyword: '',
+            location: '',
+            mode: '',
+            experience: '',
+            source: '',
+            sort: 'latest',
+            status: ''
+        };
+
+        // ============================================
+        // TEST CHECKLIST MANAGEMENT
+        // ============================================
+
+        const testItems = [
+            {
+                id: 'preferences_persist',
+                label: 'Preferences persist after refresh',
+                howToTest: 'Set preferences in /settings, refresh page, navigate back to /settings. Preferences should be pre-filled.'
+            },
+            {
+                id: 'match_score_correct',
+                label: 'Match score calculates correctly',
+                howToTest: 'Set preferences with specific keywords. Check job cards show accurate match percentage based on scoring rules.'
+            },
+            {
+                id: 'show_matches_toggle',
+                label: '"Show only matches" toggle works',
+                howToTest: 'Enable toggle on /dashboard with preferences set. Only jobs above threshold should appear.'
+            },
+            {
+                id: 'save_persists',
+                label: 'Save job persists after refresh',
+                howToTest: 'Save a job, refresh page, check /saved page. Job should still be saved.'
+            },
+            {
+                id: 'apply_new_tab',
+                label: 'Apply opens in new tab',
+                howToTest: 'Click "Apply" button on any job card. Application URL should open in new browser tab.'
+            },
+            {
+                id: 'status_persists',
+                label: 'Status update persists after refresh',
+                howToTest: 'Change job status to "Applied", refresh page. Status should remain "Applied".'
+            },
+            {
+                id: 'status_filter',
+                label: 'Status filter works correctly',
+                howToTest: 'Set 2-3 jobs to "Applied" status. Filter by "Applied" in dropdown. Only applied jobs should show.'
+            },
+            {
+                id: 'digest_top10',
+                label: 'Digest generates top 10 by score',
+                howToTest: 'Generate digest on /digest. Verify jobs are sorted by match score descending, top 10 shown.'
+            },
+            {
+                id: 'digest_persists',
+                label: 'Digest persists for the day',
+                howToTest: 'Generate digest, refresh page, navigate away and back. Same digest should load without regenerating.'
+            },
+            {
+                id: 'no_console_errors',
+                label: 'No console errors on main pages',
+                howToTest: 'Open browser DevTools Console. Navigate through /, /dashboard, /settings, /saved, /digest. No errors should appear.'
+            }
+        ];
+
+        function getTestProgress() {
+            const checked = testItems.filter(item => testChecklist[item.id]).length;
+            const total = testItems.length;
+            return { checked, total, allPassed: checked === total };
+        }
+
+        function toggleTestItem(itemId) {
+            testChecklist[itemId] = !testChecklist[itemId];
+            localStorage.setItem('jobTrackerTestChecklist', JSON.stringify(testChecklist));
+            renderCurrentRoute();
+        }
+
+        function resetTestStatus() {
+            if (confirm('Reset all test checklist items?')) {
+                testChecklist = {};
+                localStorage.setItem('jobTrackerTestChecklist', JSON.stringify(testChecklist));
+                renderCurrentRoute();
+            }
+        }
+
+        function canAccessShip() {
+            return getTestProgress().allPassed;
+        }
+
+        // ============================================
+        // JOB STATUS TRACKING
+        // ============================================
+
+        function getJobStatus(jobId) {
+            return jobStatuses[jobId] || 'Not Applied';
+        }
+
+        function setJobStatus(jobId, status) {
+            const job = jobsData.find(j => j.id === jobId);
+            if (!job) return;
+
+            const previousStatus = jobStatuses[jobId] || 'Not Applied';
+            jobStatuses[jobId] = status;
+            localStorage.setItem('jobTrackerStatus', JSON.stringify(jobStatuses));
+
+            // Add to status history
+            const historyEntry = {
+                jobId: jobId,
+                jobTitle: job.title,
+                company: job.company,
+                status: status,
+                previousStatus: previousStatus,
+                timestamp: new Date().toISOString(),
+                dateFormatted: new Date().toLocaleString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                })
+            };
+            statusHistory.unshift(historyEntry);
+            
+            // Keep only last 50 entries
+            if (statusHistory.length > 50) {
+                statusHistory = statusHistory.slice(0, 50);
+            }
+            localStorage.setItem('jobTrackerStatusHistory', JSON.stringify(statusHistory));
+
+            // Show toast notification
+            showToast(`Status updated: ${status}`);
+
+            // Re-render current route
+            renderCurrentRoute();
+        }
+
+        function getStatusBadgeClass(status) {
+            switch(status) {
+                case 'Applied': return 'badge--applied';
+                case 'Rejected': return 'badge--rejected';
+                case 'Selected': return 'badge--selected';
+                default: return 'badge--not-applied';
+            }
+        }
+
+        function showToast(message) {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            // Show toast
+            setTimeout(() => toast.classList.add('toast--show'), 10);
+
+            // Hide and remove toast
+            setTimeout(() => {
+                toast.classList.remove('toast--show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================
+        // DIGEST ENGINE
+        // ============================================
+
+        function getTodayDateKey() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function getTodayDateFormatted() {
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            return today.toLocaleDateString('en-US', options);
+        }
+
+        function generateDigest() {
+            if (!userPreferences) {
+                return null;
+            }
+
+            // Calculate match scores for all jobs
+            const jobsWithScores = jobsData.map(job => ({
+                ...job,
+                matchScore: calculateMatchScore(job)
+            }));
+
+            // Filter jobs with match score >= minMatchScore
+            const minScore = userPreferences.minMatchScore || 40;
+            const qualifyingJobs = jobsWithScores.filter(job => job.matchScore >= minScore);
+
+            // Sort by match score (desc) then by recency (asc)
+            qualifyingJobs.sort((a, b) => {
+                if (b.matchScore !== a.matchScore) {
+                    return b.matchScore - a.matchScore;
+                }
+                return a.postedDaysAgo - b.postedDaysAgo;
+            });
+
+            // Take top 10
+            const top10 = qualifyingJobs.slice(0, 10);
+
+            const digest = {
+                date: getTodayDateKey(),
+                dateFormatted: getTodayDateFormatted(),
+                jobs: top10,
+                generatedAt: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            localStorage.setItem(`jobTrackerDigest_${getTodayDateKey()}`, JSON.stringify(digest));
+
+            return digest;
+        }
+
+        function loadTodayDigest() {
+            const digestKey = `jobTrackerDigest_${getTodayDateKey()}`;
+            const stored = localStorage.getItem(digestKey);
+            return stored ? JSON.parse(stored) : null;
+        }
+
+        function copyDigestToClipboard(digest) {
+            if (!digest || !digest.jobs) return;
+
+            let text = `TOP 10 JOBS FOR YOU — 9AM DIGEST\n`;
+            text += `${digest.dateFormatted}\n`;
+            text += `${'='.repeat(60)}\n\n`;
+
+            digest.jobs.forEach((job, index) => {
+                text += `${index + 1}. ${job.title}\n`;
+                text += `   Company: ${job.company}\n`;
+                text += `   Location: ${job.location} (${job.mode})\n`;
+                text += `   Experience: ${job.experience}\n`;
+                text += `   Match Score: ${job.matchScore}%\n`;
+                text += `   Salary: ${job.salaryRange}\n`;
+                text += `   Apply: ${job.applyUrl}\n\n`;
+            });
+
+            text += `${'='.repeat(60)}\n`;
+            text += `This digest was generated based on your preferences.\n`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Digest copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+            });
+        }
+
+        function createEmailDraft(digest) {
+            if (!digest || !digest.jobs) return;
+
+            let body = `TOP 10 JOBS FOR YOU — 9AM DIGEST%0D%0A`;
+            body += `${digest.dateFormatted}%0D%0A`;
+            body += `${encodeURIComponent('='.repeat(60))}%0D%0A%0D%0A`;
+
+            digest.jobs.forEach((job, index) => {
+                body += `${index + 1}. ${encodeURIComponent(job.title)}%0D%0A`;
+                body += `   Company: ${encodeURIComponent(job.company)}%0D%0A`;
+                body += `   Location: ${encodeURIComponent(job.location)} (${job.mode})%0D%0A`;
+                body += `   Experience: ${job.experience}%0D%0A`;
+                body += `   Match Score: ${job.matchScore}%25%0D%0A`;
+                body += `   Salary: ${encodeURIComponent(job.salaryRange)}%0D%0A`;
+                body += `   Apply: ${encodeURIComponent(job.applyUrl)}%0D%0A%0D%0A`;
+            });
+
+            body += `${encodeURIComponent('='.repeat(60))}%0D%0A`;
+            body += `This digest was generated based on your preferences.`;
+
+            const mailtoLink = `mailto:?subject=My 9AM Job Digest&body=${body}`;
+            window.location.href = mailtoLink;
+        }
+
+        function handleGenerateDigest() {
+            const digest = generateDigest();
+            currentDigest = digest;
+            renderCurrentRoute();
+        }
+
+        // ============================================
+        // MATCH SCORE ENGINE
+        // ============================================
+
+        function calculateMatchScore(job) {
+            if (!userPreferences) return 0;
+
+            let score = 0;
+
+            // +25 if any roleKeyword appears in job.title (case-insensitive)
+            if (userPreferences.roleKeywords && userPreferences.roleKeywords.length > 0) {
+                const titleLower = job.title.toLowerCase();
+                const hasKeywordInTitle = userPreferences.roleKeywords.some(keyword => 
+                    titleLower.includes(keyword.toLowerCase())
+                );
+                if (hasKeywordInTitle) score += 25;
+            }
+
+            // +15 if any roleKeyword appears in job.description
+            if (userPreferences.roleKeywords && userPreferences.roleKeywords.length > 0) {
+                const descLower = job.description.toLowerCase();
+                const hasKeywordInDesc = userPreferences.roleKeywords.some(keyword => 
+                    descLower.includes(keyword.toLowerCase())
+                );
+                if (hasKeywordInDesc) score += 15;
+            }
+
+            // +15 if job.location matches preferredLocations
+            if (userPreferences.preferredLocations && userPreferences.preferredLocations.length > 0) {
+                if (userPreferences.preferredLocations.includes(job.location)) {
+                    score += 15;
+                }
+            }
+
+            // +10 if job.mode matches preferredMode
+            if (userPreferences.preferredMode && userPreferences.preferredMode.length > 0) {
+                if (userPreferences.preferredMode.includes(job.mode)) {
+                    score += 10;
+                }
+            }
+
+            // +10 if job.experience matches experienceLevel
+            if (userPreferences.experienceLevel) {
+                if (job.experience === userPreferences.experienceLevel) {
+                    score += 10;
+                }
+            }
+
+            // +15 if overlap between job.skills and user.skills (any match)
+            if (userPreferences.skills && userPreferences.skills.length > 0) {
+                const hasSkillMatch = job.skills.some(jobSkill => 
+                    userPreferences.skills.some(userSkill => 
+                        jobSkill.toLowerCase() === userSkill.toLowerCase()
+                    )
+                );
+                if (hasSkillMatch) score += 15;
+            }
+
+            // +5 if postedDaysAgo <= 2
+            if (job.postedDaysAgo <= 2) {
+                score += 5;
+            }
+
+            // +5 if source is LinkedIn
+            if (job.source === 'LinkedIn') {
+                score += 5;
+            }
+
+            // Cap score at 100
+            return Math.min(score, 100);
+        }
+
+        function getMatchScoreBadgeClass(score) {
+            if (score >= 80) return 'badge--success-strong';
+            if (score >= 60) return 'badge--warning';
+            if (score >= 40) return 'badge--neutral';
+            return 'badge--subtle';
+        }
+
+        function savePreferences(prefs) {
+            userPreferences = prefs;
+            localStorage.setItem('jobTrackerPreferences', JSON.stringify(prefs));
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        function formatPostedTime(days) {
+            if (days === 0) return 'Today';
+            if (days === 1) return '1 day ago';
+            return `${days} days ago`;
+        }
+
+        function saveJob(jobId) {
+            if (!savedJobIds.includes(jobId)) {
+                savedJobIds.push(jobId);
+                localStorage.setItem('savedJobs', JSON.stringify(savedJobIds));
+                renderCurrentRoute();
+            }
+        }
+
+        function unsaveJob(jobId) {
+            savedJobIds = savedJobIds.filter(id => id !== jobId);
+            localStorage.setItem('savedJobs', JSON.stringify(savedJobIds));
+            renderCurrentRoute();
+        }
+
+        function isJobSaved(jobId) {
+            return savedJobIds.includes(jobId);
+        }
+
+        function applyFilters() {
+            let jobs = [...jobsData];
+
+            // Calculate match scores for all jobs
+            jobs = jobs.map(job => ({
+                ...job,
+                matchScore: calculateMatchScore(job),
+                status: getJobStatus(job.id)
+            }));
+
+            // Show only matches filter
+            if (showOnlyMatches && userPreferences) {
+                const minScore = userPreferences.minMatchScore || 40;
+                jobs = jobs.filter(job => job.matchScore >= minScore);
+            }
+
+            // Keyword filter
+            if (currentFilters.keyword) {
+                const keyword = currentFilters.keyword.toLowerCase();
+                jobs = jobs.filter(job => 
+                    job.title.toLowerCase().includes(keyword) || 
+                    job.company.toLowerCase().includes(keyword)
+                );
+            }
+
+            // Location filter
+            if (currentFilters.location) {
+                jobs = jobs.filter(job => job.location === currentFilters.location);
+            }
+
+            // Mode filter
+            if (currentFilters.mode) {
+                jobs = jobs.filter(job => job.mode === currentFilters.mode);
+            }
+
+            // Experience filter
+            if (currentFilters.experience) {
+                jobs = jobs.filter(job => job.experience === currentFilters.experience);
+            }
+
+            // Source filter
+            if (currentFilters.source) {
+                jobs = jobs.filter(job => job.source === currentFilters.source);
+            }
+
+            // Status filter
+            if (currentFilters.status) {
+                jobs = jobs.filter(job => job.status === currentFilters.status);
+            }
+
+            // Sorting
+            if (currentFilters.sort === 'latest') {
+                jobs.sort((a, b) => a.postedDaysAgo - b.postedDaysAgo);
+            } else if (currentFilters.sort === 'match') {
+                jobs.sort((a, b) => b.matchScore - a.matchScore);
+            } else if (currentFilters.sort === 'salary') {
+                jobs.sort((a, b) => {
+                    const getMaxSalary = (range) => {
+                        const match = range.match(/(\d+)/g);
+                        return match ? Math.max(...match.map(Number)) : 0;
+                    };
+                    return getMaxSalary(b.salaryRange) - getMaxSalary(a.salaryRange);
+                });
+            }
+
+            filteredJobs = jobs;
+        }
+
+        function showJobModal(jobId) {
+            const job = jobsData.find(j => j.id === jobId);
+            if (!job) return;
+
+            const modal = document.getElementById('jobModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="modal__header">
+                    <h2 class="modal__title">${job.title}</h2>
+                    <p class="modal__company">${job.company}</p>
+                </div>
+                <div class="modal__meta">
+                    <div>📍 ${job.location}</div>
+                    <div>💼 ${job.mode}</div>
+                    <div>⏱️ ${job.experience}</div>
+                    <div>💰 ${job.salaryRange}</div>
+                </div>
+                <div class="modal__section">
+                    <h3 class="modal__section-title">Description</h3>
+                    <p class="modal__description">${job.description}</p>
+                </div>
+                <div class="modal__section">
+                    <h3 class="modal__section-title">Required Skills</h3>
+                    <div class="modal__skills">
+                        ${job.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="modal__actions">
+                    <button class="button button--primary" onclick="window.open('${job.applyUrl}', '_blank')">Apply Now</button>
+                    <button class="button button--${isJobSaved(job.id) ? 'success' : 'secondary'}" onclick="${isJobSaved(job.id) ? `unsaveJob(${job.id})` : `saveJob(${job.id})`}">
+                        ${isJobSaved(job.id) ? '✓ Saved' : 'Save Job'}
+                    </button>
+                    <button class="button button--secondary" onclick="closeJobModal()">Close</button>
+                </div>
+            `;
+
+            modal.classList.add('modal-overlay--open');
+        }
+
+        function closeJobModal() {
+            document.getElementById('jobModal').classList.remove('modal-overlay--open');
+        }
+
+        // ============================================
+        // RENDER FUNCTIONS
+        // ============================================
+
+        function renderJobCard(job) {
+            const badgeClass = job.source === 'LinkedIn' ? 'badge--linkedin' : 
+                              job.source === 'Naukri' ? 'badge--naukri' : 'badge--indeed';
+
+            const matchScore = job.matchScore !== undefined ? job.matchScore : calculateMatchScore(job);
+            const matchBadgeClass = getMatchScoreBadgeClass(matchScore);
+            const showMatchBadge = userPreferences && matchScore > 0;
+
+            const currentStatus = getJobStatus(job.id);
+            const statuses = ['Not Applied', 'Applied', 'Rejected', 'Selected'];
+
+            return `
+                <div class="job-card">
+                    <div class="job-card__header">
+                        <h3 class="job-card__title">${job.title}</h3>
+                        <p class="job-card__company">${job.company}</p>
+                    </div>
+                    <div class="job-card__meta">
+                        <span class="job-card__meta-item">📍 ${job.location}</span>
+                        <span class="job-card__meta-item">💼 ${job.mode}</span>
+                        <span class="job-card__meta-item">⏱️ ${job.experience}</span>
+                    </div>
+                    <div class="job-card__salary">💰 ${job.salaryRange}</div>
+                    <div class="job-card__footer">
+                        <div class="job-card__badges">
+                            <span class="badge ${badgeClass}">${job.source}</span>
+                            ${showMatchBadge ? `<span class="badge ${matchBadgeClass}">Match: ${matchScore}%</span>` : ''}
+                            <span class="badge ${getStatusBadgeClass(currentStatus)}">${currentStatus}</span>
+                        </div>
+                        <span class="job-card__time">${formatPostedTime(job.postedDaysAgo)}</span>
+                    </div>
+                    <div class="job-card__actions">
+                        <button class="button button--secondary button--small" onclick="showJobModal(${job.id})">View</button>
+                        <button class="button button--${isJobSaved(job.id) ? 'success' : 'secondary'} button--small" onclick="${isJobSaved(job.id) ? `unsaveJob(${job.id})` : `saveJob(${job.id})`}">
+                            ${isJobSaved(job.id) ? '✓ Saved' : 'Save'}
+                        </button>
+                        <button class="button button--primary button--small" onclick="window.open('${job.applyUrl}', '_blank')">Apply</button>
+                    </div>
+                    <div class="status-group">
+                        <span class="status-group__label">Application Status:</span>
+                        <div class="status-buttons">
+                            ${statuses.map(status => `
+                                <button class="status-button status-button--${status.toLowerCase().replace(' ', '-')} ${currentStatus === status ? 'status-button--active' : ''}" 
+                                        onclick="setJobStatus(${job.id}, '${status}')">
+                                    ${status}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFilterBar() {
+            const locations = [...new Set(jobsData.map(j => j.location))].sort();
+            const modes = ['Remote', 'Hybrid', 'Onsite'];
+            const experiences = ['Fresher', '0-1', '1-3', '3-5'];
+            const sources = ['LinkedIn', 'Naukri', 'Indeed'];
+            const statuses = ['Not Applied', 'Applied', 'Rejected', 'Selected'];
+
+            return `
+                <div class="filter-bar">
+                    ${userPreferences ? `
+                        <div style="margin-bottom: var(--space-sm); padding: var(--space-sm); background-color: #F0F7ED; border: 1px solid #BBF7D0; border-radius: var(--border-radius); display: flex; align-items: center; justify-content: space-between;">
+                            <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer; font-size: 14px; font-weight: 500;">
+                                <input type="checkbox" ${showOnlyMatches ? 'checked' : ''} onchange="toggleShowOnlyMatches(this.checked)" style="cursor: pointer;">
+                                Show only jobs above my threshold (${userPreferences.minMatchScore || 40}%)
+                            </label>
+                        </div>
+                    ` : ''}
+                    <div class="filter-row">
+                        <input type="text" class="filter-input" placeholder="Search by title or company..." 
+                               value="${currentFilters.keyword}" onkeyup="updateFilter('keyword', this.value)">
+                        <select class="filter-input" onchange="updateFilter('location', this.value)">
+                            <option value="">All Locations</option>
+                            ${locations.map(loc => `<option value="${loc}" ${currentFilters.location === loc ? 'selected' : ''}>${loc}</option>`).join('')}
+                        </select>
+                        <select class="filter-input" onchange="updateFilter('mode', this.value)">
+                            <option value="">All Modes</option>
+                            ${modes.map(mode => `<option value="${mode}" ${currentFilters.mode === mode ? 'selected' : ''}>${mode}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="filter-row">
+                        <select class="filter-input" onchange="updateFilter('experience', this.value)">
+                            <option value="">All Experience Levels</option>
+                            ${experiences.map(exp => `<option value="${exp}" ${currentFilters.experience === exp ? 'selected' : ''}>${exp}</option>`).join('')}
+                        </select>
+                        <select class="filter-input" onchange="updateFilter('source', this.value)">
+                            <option value="">All Sources</option>
+                            ${sources.map(src => `<option value="${src}" ${currentFilters.source === src ? 'selected' : ''}>${src}</option>`).join('')}
+                        </select>
+                        <select class="filter-input" onchange="updateFilter('status', this.value)">
+                            <option value="">All Statuses</option>
+                            ${statuses.map(status => `<option value="${status}" ${currentFilters.status === status ? 'selected' : ''}>${status}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="filter-row">
+                        <select class="filter-input" onchange="updateFilter('sort', this.value)" style="max-width: 300px;">
+                            <option value="latest" ${currentFilters.sort === 'latest' ? 'selected' : ''}>Latest First</option>
+                            ${userPreferences ? `<option value="match" ${currentFilters.sort === 'match' ? 'selected' : ''}>Best Match</option>` : ''}
+                            <option value="salary" ${currentFilters.sort === 'salary' ? 'selected' : ''}>Highest Salary</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleShowOnlyMatches(checked) {
+            showOnlyMatches = checked;
+            applyFilters();
+            renderCurrentRoute();
+        }
+
+        function updateFilter(key, value) {
+            currentFilters[key] = value;
+            applyFilters();
+            renderCurrentRoute();
+        }
+
+        function updateScoreDisplay(value) {
+            document.getElementById('scoreDisplay').textContent = value + '%';
+        }
+
+        function handleSavePreferences() {
+            const roleKeywordsInput = document.getElementById('roleKeywords').value;
+            const roleKeywords = roleKeywordsInput ? roleKeywordsInput.split(',').map(k => k.trim()).filter(k => k) : [];
+
+            const locationCheckboxes = document.querySelectorAll('input[name="locations"]:checked');
+            const preferredLocations = Array.from(locationCheckboxes).map(cb => cb.value);
+
+            const modeCheckboxes = document.querySelectorAll('input[name="mode"]:checked');
+            const preferredMode = Array.from(modeCheckboxes).map(cb => cb.value);
+
+            const experienceLevel = document.getElementById('experienceLevel').value;
+
+            const skillsInput = document.getElementById('skills').value;
+            const skills = skillsInput ? skillsInput.split(',').map(s => s.trim()).filter(s => s) : [];
+
+            const minMatchScore = parseInt(document.getElementById('minMatchScore').value);
+
+            const preferences = {
+                roleKeywords,
+                preferredLocations,
+                preferredMode,
+                experienceLevel,
+                skills,
+                minMatchScore
+            };
+
+            savePreferences(preferences);
+            navigateTo('/dashboard');
+        }
+
+        // ============================================
+        // ROUTES
+        // ============================================
+
+        const routes = {
+            '/': {
+                title: 'Home',
+                render: () => `
+                    <div class="hero">
+                        <div class="hero__content">
+                            <h1 class="hero__headline">Stop Missing The Right Jobs.</h1>
+                            <p class="hero__subtext">Precision-matched job discovery delivered daily at 9AM.</p>
+                            <button class="hero__cta" onclick="navigateTo('/settings')">Start Tracking</button>
+                        </div>
+                    </div>
+                `
+            },
+            '/dashboard': {
+                title: 'Dashboard',
+                render: () => {
+                    applyFilters();
+                    return `
+                        <div class="page-container">
+                            <div class="page-header">
+                                <h1 class="page-header__title">Dashboard</h1>
+                                <p class="page-header__subtitle">Discover ${filteredJobs.length} precision-matched opportunities.</p>
+                            </div>
+                            ${!userPreferences ? `
+                                <div style="background-color: #FEF9E7; border: 1px solid #FDE68A; border-radius: var(--border-radius); padding: var(--space-md); margin-bottom: var(--space-lg); display: flex; align-items: center; justify-content: space-between;">
+                                    <div>
+                                        <div style="font-weight: 600; margin-bottom: 4px;">Set your preferences to activate intelligent matching</div>
+                                        <div style="font-size: 14px; color: var(--color-text-muted);">Configure your job preferences to see personalized match scores.</div>
+                                    </div>
+                                    <button class="button button--primary" onclick="navigateTo('/settings')">Set Preferences</button>
+                                </div>
+                            ` : ''}
+                            ${renderFilterBar()}
+                            ${filteredJobs.length > 0 ? `
+                                <div class="jobs-grid">
+                                    ${filteredJobs.map(job => renderJobCard(job)).join('')}
+                                </div>
+                            ` : `
+                                <div class="empty-state">
+                                    <div class="empty-state__icon">🔍</div>
+                                    <h2 class="empty-state__title">${showOnlyMatches ? 'No roles match your criteria' : 'No jobs match your filters'}</h2>
+                                    <p class="empty-state__description">${showOnlyMatches ? 'Adjust filters or lower your match threshold in settings.' : 'Try adjusting your search criteria to see more opportunities.'}</p>
+                                    <button class="button button--secondary" onclick="${showOnlyMatches ? `navigateTo('/settings')` : `resetFilters()`}">${showOnlyMatches ? 'Adjust Preferences' : 'Reset Filters'}</button>
+                                </div>
+                            `}
+                        </div>
+                    `;
+                }
+            },
+            '/saved': {
+                title: 'Saved',
+                render: () => {
+                    const savedJobs = jobsData.filter(job => savedJobIds.includes(job.id)).map(job => ({
+                        ...job,
+                        matchScore: calculateMatchScore(job),
+                        status: getJobStatus(job.id)
+                    }));
+                    return `
+                        <div class="page-container">
+                            <div class="page-header">
+                                <h1 class="page-header__title">Saved Notifications</h1>
+                                <p class="page-header__subtitle">${savedJobs.length} jobs saved for later review.</p>
+                            </div>
+                            ${savedJobs.length > 0 ? `
+                                <div class="jobs-grid">
+                                    ${savedJobs.map(job => renderJobCard(job)).join('')}
+                                </div>
+                            ` : `
+                                <div class="empty-state">
+                                    <div class="empty-state__icon">🔖</div>
+                                    <h2 class="empty-state__title">No saved jobs</h2>
+                                    <p class="empty-state__description">When you find a job worth revisiting, save it here for easy access.</p>
+                                    <button class="button button--secondary" onclick="navigateTo('/dashboard')">Browse Dashboard</button>
+                                </div>
+                            `}
+                        </div>
+                    `;
+                }
+            },
+            '/digest': {
+                title: 'Digest',
+                render: () => {
+                    // Load today's digest if exists
+                    if (!currentDigest) {
+                        currentDigest = loadTodayDigest();
+                    }
+
+                    // Check if preferences are set
+                    if (!userPreferences) {
+                        return `
+                            <div class="page-container">
+                                <div class="page-header">
+                                    <h1 class="page-header__title">Daily Digest</h1>
+                                    <p class="page-header__subtitle">Your curated job matches, delivered at 9AM daily.</p>
+                                </div>
+                                <div class="empty-state">
+                                    <div class="empty-state__icon">⚙️</div>
+                                    <h2 class="empty-state__title">Set preferences to generate a personalized digest</h2>
+                                    <p class="empty-state__description">Configure your job preferences first to receive daily matched opportunities.</p>
+                                    <button class="button button--primary" onclick="navigateTo('/settings')">Set Preferences</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    // No digest generated yet
+                    if (!currentDigest) {
+                        return `
+                            <div class="page-container">
+                                <div class="page-header">
+                                    <h1 class="page-header__title">Daily Digest</h1>
+                                    <p class="page-header__subtitle">Your curated job matches, delivered at 9AM daily.</p>
+                                </div>
+                                <div class="empty-state">
+                                    <div class="empty-state__icon">📬</div>
+                                    <h2 class="empty-state__title">Generate your daily digest</h2>
+                                    <p class="empty-state__description">Get the top 10 job matches based on your preferences.</p>
+                                    <button class="button button--primary" onclick="handleGenerateDigest()">Generate Today's 9AM Digest (Simulated)</button>
+                                    <p style="font-size: 13px; color: var(--color-text-muted); margin-top: var(--space-md);">Demo Mode: Daily 9AM trigger simulated manually.</p>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    // Digest exists but no jobs matched
+                    if (currentDigest.jobs.length === 0) {
+                        return `
+                            <div class="page-container">
+                                <div class="page-header">
+                                    <h1 class="page-header__title">Daily Digest</h1>
+                                    <p class="page-header__subtitle">Your curated job matches, delivered at 9AM daily.</p>
+                                </div>
+                                <div class="empty-state">
+                                    <div class="empty-state__icon">🔍</div>
+                                    <h2 class="empty-state__title">No matching roles today</h2>
+                                    <p class="empty-state__description">Check again tomorrow or adjust your preferences to see more opportunities.</p>
+                                    <button class="button button--secondary" onclick="navigateTo('/settings')">Adjust Preferences</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    // Render digest
+                    return `
+                        <div class="page-container">
+                            <div class="page-header">
+                                <h1 class="page-header__title">Daily Digest</h1>
+                                <p class="page-header__subtitle">${currentDigest.dateFormatted}</p>
+                            </div>
+
+                            <!-- Digest Card -->
+                            <div style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-xl); max-width: 800px; margin: 0 auto;">
+                                
+                                <!-- Header -->
+                                <div style="text-align: center; padding-bottom: var(--space-lg); border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-lg);">
+                                    <h2 style="font-family: var(--font-serif); font-size: 32px; font-weight: 600; margin-bottom: var(--space-xs);">Top 10 Jobs For You</h2>
+                                    <p style="font-size: 18px; color: var(--color-text-muted);">9AM Digest — ${currentDigest.dateFormatted}</p>
+                                </div>
+
+                                <!-- Jobs List -->
+                                <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                                    ${currentDigest.jobs.map((job, index) => `
+                                        <div style="padding: var(--space-md); border: 1px solid var(--color-border); border-radius: var(--border-radius); background-color: var(--color-background);">
+                                            <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                                <div style="flex: 1;">
+                                                    <div style="font-size: 14px; color: var(--color-text-muted); margin-bottom: 4px;">#${index + 1}</div>
+                                                    <h3 style="font-family: var(--font-serif); font-size: 20px; font-weight: 600; margin-bottom: var(--space-xs);">${job.title}</h3>
+                                                    <p style="font-size: 15px; font-weight: 500; color: var(--color-text-muted); margin-bottom: var(--space-xs);">${job.company}</p>
+                                                </div>
+                                                <span class="badge ${getMatchScoreBadgeClass(job.matchScore)}" style="font-size: 14px; padding: 6px 12px;">Match: ${job.matchScore}%</span>
+                                            </div>
+                                            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm); font-size: 14px; color: var(--color-text-muted);">
+                                                <span>📍 ${job.location}</span>
+                                                <span>💼 ${job.mode}</span>
+                                                <span>⏱️ ${job.experience}</span>
+                                                <span style="color: var(--color-accent); font-weight: 600;">💰 ${job.salaryRange}</span>
+                                            </div>
+                                            <div style="display: flex; gap: var(--space-xs); margin-top: var(--space-sm);">
+                                                <button class="button button--secondary button--small" onclick="showJobModal(${job.id})">View Details</button>
+                                                <button class="button button--${isJobSaved(job.id) ? 'success' : 'secondary'} button--small" onclick="${isJobSaved(job.id) ? `unsaveJob(${job.id})` : `saveJob(${job.id})`}">
+                                                    ${isJobSaved(job.id) ? '✓ Saved' : 'Save'}
+                                                </button>
+                                                <button class="button button--primary button--small" onclick="window.open('${job.applyUrl}', '_blank')">Apply Now</button>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <!-- Footer -->
+                                <div style="text-align: center; padding-top: var(--space-lg); border-top: 2px solid var(--color-border); margin-top: var(--space-lg);">
+                                    <p style="font-size: 14px; color: var(--color-text-muted); margin-bottom: var(--space-md);">This digest was generated based on your preferences.</p>
+                                    <div style="display: flex; gap: var(--space-sm); justify-content: center; flex-wrap: wrap;">
+                                        <button class="button button--secondary" onclick="copyDigestToClipboard(currentDigest)">📋 Copy Digest to Clipboard</button>
+                                        <button class="button button--secondary" onclick="createEmailDraft(currentDigest)">✉️ Create Email Draft</button>
+                                        <button class="button button--secondary" onclick="currentDigest = null; renderCurrentRoute()">🔄 Regenerate</button>
+                                    </div>
+                                    <p style="font-size: 12px; color: #9CA3AF; margin-top: var(--space-md);">Demo Mode: Daily 9AM trigger simulated manually.</p>
+                                </div>
+                            </div>
+
+                            <!-- Recent Status Updates -->
+                            ${statusHistory.length > 0 ? `
+                                <div style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg); max-width: 800px; margin: var(--space-lg) auto 0;">
+                                    <h3 style="font-family: var(--font-serif); font-size: 24px; font-weight: 600; margin-bottom: var(--space-md); text-align: center;">Recent Status Updates</h3>
+                                    <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                                        ${statusHistory.slice(0, 10).map(entry => `
+                                            <div style="padding: var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); background-color: var(--color-background); display: flex; justify-content: space-between; align-items: center;">
+                                                <div style="flex: 1;">
+                                                    <div style="font-weight: 600; font-size: 15px; margin-bottom: 2px;">${entry.jobTitle}</div>
+                                                    <div style="font-size: 13px; color: var(--color-text-muted);">${entry.company}</div>
+                                                </div>
+                                                <div style="text-align: right;">
+                                                    <span class="badge ${getStatusBadgeClass(entry.status)}" style="display: inline-block; margin-bottom: 4px;">${entry.status}</span>
+                                                    <div style="font-size: 12px; color: var(--color-text-muted);">${entry.dateFormatted}</div>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+            },
+            '/settings': {
+                title: 'Settings',
+                render: () => {
+                    const allLocations = [...new Set(jobsData.map(j => j.location))].sort();
+                    const savedPrefs = userPreferences || {
+                        roleKeywords: [],
+                        preferredLocations: [],
+                        preferredMode: [],
+                        experienceLevel: '',
+                        skills: [],
+                        minMatchScore: 40
+                    };
+
+                    return `
+                        <div class="page-container">
+                            <div class="page-header">
+                                <h1 class="page-header__title">Settings</h1>
+                                <p class="page-header__subtitle">Configure your job discovery preferences.</p>
+                            </div>
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label class="form-label">Role Keywords</label>
+                                    <textarea id="roleKeywords" class="form-input form-textarea" placeholder="e.g., Product Manager, Senior Engineer, UX Designer">${savedPrefs.roleKeywords.join(', ')}</textarea>
+                                    <p class="form-hint">Enter job titles or keywords you're interested in, separated by commas.</p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Preferred Locations</label>
+                                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-xs); max-height: 200px; overflow-y: auto; padding: var(--space-sm); border: 1px solid var(--color-border); border-radius: var(--border-radius); background-color: var(--color-background);">
+                                        ${allLocations.map(location => `
+                                            <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer; font-size: 14px;">
+                                                <input type="checkbox" name="locations" value="${location}" 
+                                                    ${savedPrefs.preferredLocations.includes(location) ? 'checked' : ''} 
+                                                    style="cursor: pointer;">
+                                                ${location}
+                                            </label>
+                                        `).join('')}
+                                    </div>
+                                    <p class="form-hint">Select one or more preferred locations.</p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Work Mode</label>
+                                    <div style="display: flex; gap: var(--space-md); padding: var(--space-sm);">
+                                        <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer;">
+                                            <input type="checkbox" name="mode" value="Remote" 
+                                                ${savedPrefs.preferredMode.includes('Remote') ? 'checked' : ''} 
+                                                style="cursor: pointer;">
+                                            Remote
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer;">
+                                            <input type="checkbox" name="mode" value="Hybrid" 
+                                                ${savedPrefs.preferredMode.includes('Hybrid') ? 'checked' : ''} 
+                                                style="cursor: pointer;">
+                                            Hybrid
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer;">
+                                            <input type="checkbox" name="mode" value="Onsite" 
+                                                ${savedPrefs.preferredMode.includes('Onsite') ? 'checked' : ''} 
+                                                style="cursor: pointer;">
+                                            Onsite
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Experience Level</label>
+                                    <select id="experienceLevel" class="form-select">
+                                        <option value="">Select experience level</option>
+                                        <option value="Fresher" ${savedPrefs.experienceLevel === 'Fresher' ? 'selected' : ''}>Fresher</option>
+                                        <option value="0-1" ${savedPrefs.experienceLevel === '0-1' ? 'selected' : ''}>0-1 years</option>
+                                        <option value="1-3" ${savedPrefs.experienceLevel === '1-3' ? 'selected' : ''}>1-3 years</option>
+                                        <option value="3-5" ${savedPrefs.experienceLevel === '3-5' ? 'selected' : ''}>3-5 years</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Skills</label>
+                                    <textarea id="skills" class="form-input form-textarea" placeholder="e.g., React, Python, AWS, Machine Learning">${savedPrefs.skills.join(', ')}</textarea>
+                                    <p class="form-hint">Enter skills you possess or want to work with, separated by commas.</p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Minimum Match Score Threshold</label>
+                                    <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                        <input type="range" id="minMatchScore" min="0" max="100" value="${savedPrefs.minMatchScore}" 
+                                            style="flex: 1;" oninput="updateScoreDisplay(this.value)">
+                                        <span id="scoreDisplay" style="font-weight: 600; font-size: 18px; min-width: 50px;">${savedPrefs.minMatchScore}%</span>
+                                    </div>
+                                    <p class="form-hint">Only show jobs with a match score above this threshold (default: 40%).</p>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button class="button button--primary" onclick="handleSavePreferences()">Save Preferences</button>
+                                    <button class="button button--secondary" onclick="navigateTo('/dashboard')">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            '/proof': {
+                title: 'Proof',
+                render: () => `
+                    <div class="page-container">
+                        <div class="page-header">
+                            <h1 class="page-header__title">Proof of Completion</h1>
+                            <p class="page-header__subtitle">Track your progress through each build step.</p>
+                        </div>
+                        <div class="proof-checklist">
+                            <div class="proof-item">
+                                <div class="proof-item__checkbox"></div>
+                                <div class="proof-item__content">
+                                    <div class="proof-item__label">✓ App Skeleton Built</div>
+                                    <div class="proof-item__description">Clean navigation, landing page, and settings form created.</div>
+                                </div>
+                            </div>
+                            <div class="proof-item">
+                                <div class="proof-item__checkbox"></div>
+                                <div class="proof-item__content">
+                                    <div class="proof-item__label">✓ Dataset Loaded</div>
+                                    <div class="proof-item__description">60 realistic Indian tech jobs with proper data structure.</div>
+                                </div>
+                            </div>
+                            <div class="proof-item">
+                                <div class="proof-item__checkbox"></div>
+                                <div class="proof-item__content">
+                                    <div class="proof-item__label">Matching Logic Implemented</div>
+                                    <div class="proof-item__description">Keyword and location filtering working correctly.</div>
+                                </div>
+                            </div>
+                            <div class="proof-item">
+                                <div class="proof-item__checkbox"></div>
+                                <div class="proof-item__content">
+                                    <div class="proof-item__label">Digest Generated</div>
+                                    <div class="proof-item__description">Daily digest logic created and tested.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: var(--space-lg); text-align: center;">
+                            <button class="button button--primary" onclick="navigateTo('/jt/07-test')">Proceed to Testing →</button>
+                        </div>
+                    </div>
+                `
+            },
+            '/jt/07-test': {
+                title: 'Test Checklist',
+                render: () => {
+                    const progress = getTestProgress();
+                    return `
+                        <div class="page-container">
+                            <div class="page-header">
+                                <h1 class="page-header__title">Test Checklist</h1>
+                                <p class="page-header__subtitle">Verify all features before shipping.</p>
+                            </div>
+
+                            <!-- Test Progress Summary -->
+                            <div class="test-progress">
+                                <div class="test-progress__score ${progress.allPassed ? 'test-progress__score--complete' : 'test-progress__score--incomplete'}">
+                                    ${progress.checked} / ${progress.total}
+                                </div>
+                                <div class="test-progress__label">Tests Passed</div>
+                                ${!progress.allPassed ? `
+                                    <div class="test-progress__warning">
+                                        ⚠️ Resolve all issues before shipping
+                                    </div>
+                                ` : `
+                                    <div style="color: var(--color-success); font-weight: 600; font-size: 16px;">
+                                        ✓ All tests passed! Ready to ship.
+                                    </div>
+                                `}
+                                <div style="margin-top: var(--space-md);">
+                                    <button class="button button--secondary button--small" onclick="resetTestStatus()">Reset Test Status</button>
+                                </div>
+                            </div>
+
+                            <!-- Test Items -->
+                            <div class="test-checklist">
+                                ${testItems.map(item => {
+                                    const isChecked = testChecklist[item.id] || false;
+                                    return `
+                                        <div class="test-item">
+                                            <div class="test-item__checkbox-wrapper" onclick="toggleTestItem('${item.id}')">
+                                                <div class="test-item__checkbox ${isChecked ? 'test-item__checkbox--checked' : ''}"></div>
+                                            </div>
+                                            <div class="test-item__content">
+                                                <div class="test-item__label" onclick="toggleTestItem('${item.id}')">${item.label}</div>
+                                                <div class="test-item__how-to">
+                                                    <strong>How to test:</strong> ${item.howToTest}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <!-- Navigation -->
+                            <div style="margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+                                <button class="button button--secondary" onclick="navigateTo('/proof')">← Back to Proof</button>
+                                <button class="button button--${progress.allPassed ? 'primary' : 'secondary'} ${!progress.allPassed ? 'ship-locked' : ''}" 
+                                        onclick="${progress.allPassed ? `navigateTo('/jt/08-ship')` : `alert('Complete all tests before shipping')`}">
+                                    ${progress.allPassed ? 'Proceed to Ship →' : '🔒 Ship Locked'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+            '/jt/08-ship': {
+                title: 'Ship',
+                render: () => {
+                    const canShip = canAccessShip();
+                    
+                    if (!canShip) {
+                        return `
+                            <div class="page-container">
+                                <div class="page-header">
+                                    <h1 class="page-header__title">Ship Application</h1>
+                                    <p class="page-header__subtitle">Deploy your Job Notification Tracker.</p>
+                                </div>
+                                <div class="ship-locked-banner">
+                                    <div class="ship-locked-banner__icon">🔒</div>
+                                    <h2 class="ship-locked-banner__title">Ship Locked</h2>
+                                    <p class="ship-locked-banner__message">Complete all tests in the Test Checklist before shipping.</p>
+                                    <div style="margin-top: var(--space-md);">
+                                        <button class="button button--secondary" onclick="navigateTo('/jt/07-test')">Go to Test Checklist</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="page-container">
+                            <div class="page-header">
+                                <h1 class="page-header__title">Ship Application</h1>
+                                <p class="page-header__subtitle">Your Job Notification Tracker is ready to deploy.</p>
+                            </div>
+                            
+                            <div style="background-color: #D1FAE5; border: 2px solid #6EE7B7; border-radius: var(--border-radius); padding: var(--space-xl); text-align: center; margin-bottom: var(--space-lg);">
+                                <div style="font-size: 64px; margin-bottom: var(--space-md);">🚀</div>
+                                <h2 style="font-family: var(--font-serif); font-size: 32px; font-weight: 600; color: #065F46; margin-bottom: var(--space-sm);">Ready to Ship!</h2>
+                                <p style="font-size: 17px; color: #065F46; margin-bottom: var(--space-lg);">All tests passed. Your application is production-ready.</p>
+                                <div style="display: flex; gap: var(--space-sm); justify-content: center; flex-wrap: wrap;">
+                                    <button class="button button--success">🚀 Deploy to Production</button>
+                                    <button class="button button--secondary" onclick="navigateTo('/jt/07-test')">← Back to Tests</button>
+                                </div>
+                            </div>
+
+                            <div style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: var(--space-lg);">
+                                <h3 style="font-family: var(--font-serif); font-size: 24px; font-weight: 600; margin-bottom: var(--space-md);">Deployment Checklist</h3>
+                                <div style="display: grid; gap: var(--space-sm);">
+                                    <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                                        <span style="color: var(--color-success); font-size: 20px;">✓</span>
+                                        <span>All features tested and verified</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                                        <span style="color: var(--color-success); font-size: 20px;">✓</span>
+                                        <span>Data persistence confirmed</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                                        <span style="color: var(--color-success); font-size: 20px;">✓</span>
+                                        <span>No console errors detected</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                                        <span style="color: var(--color-success); font-size: 20px;">✓</span>
+                                        <span>Premium design maintained</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: var(--space-lg); padding: var(--space-lg); background-color: var(--color-background); border-radius: var(--border-radius);">
+                                <h3 style="font-family: var(--font-serif); font-size: 20px; font-weight: 600; margin-bottom: var(--space-md);">Features Shipped</h3>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-sm); font-size: 14px;">
+                                    <div>✓ 60 realistic job listings</div>
+                                    <div>✓ Intelligent match scoring</div>
+                                    <div>✓ Preference-based filtering</div>
+                                    <div>✓ Daily digest generation</div>
+                                    <div>✓ Job status tracking</div>
+                                    <div>✓ Save for later</div>
+                                    <div>✓ Status history</div>
+                                    <div>✓ Multi-filter search</div>
+                                    <div>✓ Persistent data storage</div>
+                                    <div>✓ Premium UI/UX</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        };
+
+        function resetFilters() {
+            currentFilters = {
+                keyword: '',
+                location: '',
+                mode: '',
+                experience: '',
+                source: '',
+                sort: 'latest',
+                status: ''
+            };
+            applyFilters();
+            renderCurrentRoute();
+        }
+
+        function navigateTo(route) {
+            currentRoute = route;
+            renderCurrentRoute();
+            updateActiveStates(route);
+            closeMobileMenu();
+            window.scrollTo(0, 0);
+        }
+
+        function renderCurrentRoute() {
+            const routeData = routes[currentRoute] || routes['/'];
+            document.title = `${routeData.title} - Job Notification Tracker`;
+            document.getElementById('routeContent').innerHTML = routeData.render();
+        }
+
+        function updateActiveStates(route) {
+            document.querySelectorAll('.top-nav__link').forEach(link => {
+                link.classList.toggle('top-nav__link--active', link.dataset.route === route);
+            });
+            document.querySelectorAll('.top-nav__mobile-link').forEach(link => {
+                link.classList.toggle('top-nav__mobile-link--active', link.dataset.route === route);
+            });
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('top-nav__mobile-menu--open');
+            document.getElementById('hamburger').textContent = '☰';
+        }
+
+        // Event listeners
+        document.querySelectorAll('.top-nav__link, .top-nav__mobile-link').forEach(link => {
+            link.addEventListener('click', (e) => navigateTo(e.target.dataset.route));
+        });
+
+        document.getElementById('hamburger').addEventListener('click', () => {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.getElementById('hamburger');
+            const isOpen = menu.classList.contains('top-nav__mobile-menu--open');
+            
+            if (isOpen) {
+                closeMobileMenu();
+            } else {
+                menu.classList.add('top-nav__mobile-menu--open');
+                hamburger.textContent = '✕';
+            }
+        });
+
+        // Close modal on overlay click
+        document.getElementById('jobModal').addEventListener('click', (e) => {
+            if (e.target.id === 'jobModal') closeJobModal();
+        });
+
+        // Initialize
+        navigateTo('/dashboard');
+    </script>
+</body>
+</html>

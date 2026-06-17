@@ -1,0 +1,31 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    name: Build & Verify Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: 'job-tracker-app/package-lock.json'
+
+      - name: Install Dependencies
+        working-directory: ./job-tracker-app
+        run: npm ci
+
+      - name: Run Frontend Build
+        working-directory: ./job-tracker-app
+        run: npm run build

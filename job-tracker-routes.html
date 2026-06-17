@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Notification Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           JOB NOTIFICATION TRACKER - ROUTE SKELETON
+           Elevate UI System Implementation
+           ============================================ */
+
+        /* === RESET === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* === DESIGN TOKENS === */
+        :root {
+            --color-background: #F7F6F3;
+            --color-surface: #FFFFFF;
+            --color-text-primary: #111111;
+            --color-accent: #8B0000;
+            --color-text-muted: #666666;
+            --color-border: #D4D2CC;
+            
+            --font-serif: 'Crimson Pro', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 64px;
+            
+            --transition-speed: 180ms;
+            --transition-timing: ease-in-out;
+        }
+
+        /* === BASE STYLES === */
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-primary);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+        }
+
+        /* === TOP NAVIGATION === */
+        .top-nav {
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-nav__container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .top-nav__brand {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--color-text-primary);
+        }
+
+        .top-nav__links {
+            display: flex;
+            gap: var(--space-lg);
+        }
+
+        .top-nav__link {
+            background: none;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            cursor: pointer;
+            padding: 8px 0;
+            position: relative;
+            transition: color var(--transition-speed) var(--transition-timing);
+            font-family: var(--font-sans);
+            text-decoration: none;
+        }
+
+        .top-nav__link:hover {
+            color: var(--color-accent);
+        }
+
+        .top-nav__link--active {
+            color: var(--color-accent);
+        }
+
+        .top-nav__link--active::after {
+            content: '';
+            position: absolute;
+            bottom: -17px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--color-accent);
+        }
+
+        /* === HAMBURGER MENU === */
+        .top-nav__hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--color-text-primary);
+        }
+
+        .top-nav__mobile-menu {
+            display: none;
+            background-color: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-sm) var(--space-lg);
+        }
+
+        .top-nav__mobile-menu--open {
+            display: block;
+        }
+
+        .top-nav__mobile-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            cursor: pointer;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-background);
+            font-family: var(--font-sans);
+            transition: color var(--transition-speed) var(--transition-timing);
+        }
+
+        .top-nav__mobile-link--active {
+            color: var(--color-accent);
+        }
+
+        .top-nav__mobile-link:hover {
+            color: var(--color-accent);
+        }
+
+        /* === PAGE CONTENT === */
+        .page-content {
+            padding: var(--space-xl) var(--space-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-content__headline {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-sm);
+            color: var(--color-text-primary);
+        }
+
+        .page-content__subtext {
+            font-size: 16px;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .top-nav__links {
+                display: none;
+            }
+
+            .top-nav__hamburger {
+                display: block;
+            }
+
+            .page-content {
+                padding: var(--space-lg) var(--space-md);
+            }
+
+            .page-content__headline {
+                font-size: 32px;
+            }
+        }
+
+        /* === UTILITY === */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP NAVIGATION -->
+    <nav class="top-nav">
+        <div class="top-nav__container">
+            <div class="top-nav__brand">Job Notification Tracker</div>
+            
+            <!-- Desktop Navigation -->
+            <div class="top-nav__links">
+                <button class="top-nav__link top-nav__link--active" data-route="/dashboard">Dashboard</button>
+                <button class="top-nav__link" data-route="/saved">Saved</button>
+                <button class="top-nav__link" data-route="/digest">Digest</button>
+                <button class="top-nav__link" data-route="/settings">Settings</button>
+                <button class="top-nav__link" data-route="/proof">Proof</button>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button class="top-nav__hamburger" id="hamburger" aria-label="Toggle menu">
+                ☰
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="top-nav__mobile-menu" id="mobileMenu">
+            <button class="top-nav__mobile-link top-nav__mobile-link--active" data-route="/dashboard">Dashboard</button>
+            <button class="top-nav__mobile-link" data-route="/saved">Saved</button>
+            <button class="top-nav__mobile-link" data-route="/digest">Digest</button>
+            <button class="top-nav__mobile-link" data-route="/settings">Settings</button>
+            <button class="top-nav__mobile-link" data-route="/proof">Proof</button>
+        </div>
+    </nav>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+        <h1 class="page-content__headline" id="pageHeadline">Dashboard</h1>
+        <p class="page-content__subtext">This section will be built in the next step.</p>
+    </div>
+
+    <script>
+        // ============================================
+        // ROUTING LOGIC
+        // ============================================
+
+        const routes = {
+            '/': 'Home',
+            '/dashboard': 'Dashboard',
+            '/saved': 'Saved Notifications',
+            '/digest': 'Daily Digest',
+            '/settings': 'Settings',
+            '/proof': 'Proof of Completion'
+        };
+
+        let currentRoute = '/dashboard';
+
+        // Update page content based on route
+        function navigateTo(route) {
+            currentRoute = route;
+            const pageHeadline = document.getElementById('pageHeadline');
+            pageHeadline.textContent = routes[route] || 'Dashboard';
+
+            // Update active states on desktop nav
+            document.querySelectorAll('.top-nav__link').forEach(link => {
+                if (link.dataset.route === route) {
+                    link.classList.add('top-nav__link--active');
+                } else {
+                    link.classList.remove('top-nav__link--active');
+                }
+            });
+
+            // Update active states on mobile nav
+            document.querySelectorAll('.top-nav__mobile-link').forEach(link => {
+                if (link.dataset.route === route) {
+                    link.classList.add('top-nav__mobile-link--active');
+                } else {
+                    link.classList.remove('top-nav__mobile-link--active');
+                }
+            });
+
+            // Close mobile menu after navigation
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburger = document.getElementById('hamburger');
+            mobileMenu.classList.remove('top-nav__mobile-menu--open');
+            hamburger.textContent = '☰';
+        }
+
+        // Desktop navigation click handlers
+        document.querySelectorAll('.top-nav__link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                navigateTo(e.target.dataset.route);
+            });
+        });
+
+        // Mobile navigation click handlers
+        document.querySelectorAll('.top-nav__mobile-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                navigateTo(e.target.dataset.route);
+            });
+        });
+
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.contains('top-nav__mobile-menu--open');
+            
+            if (isOpen) {
+                mobileMenu.classList.remove('top-nav__mobile-menu--open');
+                hamburger.textContent = '☰';
+            } else {
+                mobileMenu.classList.add('top-nav__mobile-menu--open');
+                hamburger.textContent = '✕';
+            }
+        });
+    </script>
+</body>
+</html>

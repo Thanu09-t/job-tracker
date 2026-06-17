@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate UI System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           ELEVATE UI SYSTEM
+           Design Philosophy: Calm, Intentional, Coherent, Confident
+           ============================================ */
+
+        /* === RESET === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* === DESIGN TOKENS === */
+        :root {
+            /* Color System - Maximum 4 colors */
+            --color-background: #F7F6F3;
+            --color-text-primary: #111111;
+            --color-accent: #8B0000;
+            --color-success: #2D5016;
+            --color-warning: #8B6914;
+            --color-border: #D4D2CC;
+            --color-surface: #FFFFFF;
+            
+            /* Typography Scale */
+            --font-serif: 'Crimson Pro', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-size-body: 17px;
+            --line-height-body: 1.7;
+            --text-max-width: 720px;
+            
+            /* Spacing System - Consistent Scale */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 64px;
+            
+            /* Component Standards */
+            --border-radius: 2px;
+            --border-width: 1px;
+            --transition-speed: 180ms;
+            --transition-timing: ease-in-out;
+        }
+
+        /* === BASE STYLES === */
+        body {
+            font-family: var(--font-sans);
+            font-size: var(--font-size-body);
+            line-height: var(--line-height-body);
+            color: var(--color-text-primary);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* === LAYOUT STRUCTURE === */
+        .layout-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === TOP BAR === */
+        .top-bar {
+            background-color: var(--color-surface);
+            border-bottom: var(--border-width) solid var(--color-border);
+            padding: var(--space-sm) var(--space-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar__project {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .top-bar__progress {
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .top-bar__status {
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            border: var(--border-width) solid var(--color-border);
+            background-color: var(--color-surface);
+        }
+
+        .top-bar__status--not-started {
+            color: #666666;
+        }
+
+        .top-bar__status--in-progress {
+            color: var(--color-warning);
+            border-color: var(--color-warning);
+        }
+
+        .top-bar__status--shipped {
+            color: var(--color-success);
+            border-color: var(--color-success);
+        }
+
+        /* === CONTEXT HEADER === */
+        .context-header {
+            background-color: var(--color-surface);
+            border-bottom: var(--border-width) solid var(--color-border);
+            padding: var(--space-xl) var(--space-lg);
+        }
+
+        .context-header__headline {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.02em;
+        }
+
+        .context-header__subtext {
+            font-size: 16px;
+            color: #666666;
+            max-width: var(--text-max-width);
+        }
+
+        /* === PRIMARY WORKSPACE + SECONDARY PANEL === */
+        .workspace-container {
+            display: flex;
+            flex: 1;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .primary-workspace {
+            flex: 0 0 70%;
+        }
+
+        .secondary-panel {
+            flex: 0 0 calc(30% - var(--space-md));
+            position: sticky;
+            top: calc(60px + var(--space-lg));
+            height: fit-content;
+        }
+
+        /* === CARDS === */
+        .card {
+            background-color: var(--color-surface);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+
+        .card__title {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.01em;
+        }
+
+        .card__content {
+            max-width: var(--text-max-width);
+        }
+
+        /* === SECONDARY PANEL COMPONENTS === */
+        .panel-section {
+            background-color: var(--color-surface);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .panel-section__title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .panel-section__text {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: var(--space-sm);
+        }
+
+        .prompt-box {
+            background-color: #FAFAF9;
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: var(--space-sm);
+            font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: var(--space-sm);
+            color: #333333;
+            overflow-x: auto;
+        }
+
+        /* === BUTTONS === */
+        .button {
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            border: var(--border-width) solid transparent;
+            cursor: pointer;
+            transition: all var(--transition-speed) var(--transition-timing);
+            font-family: var(--font-sans);
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .button--primary {
+            background-color: var(--color-accent);
+            color: var(--color-surface);
+            border-color: var(--color-accent);
+        }
+
+        .button--primary:hover {
+            background-color: #6D0000;
+            border-color: #6D0000;
+        }
+
+        .button--secondary {
+            background-color: transparent;
+            color: var(--color-text-primary);
+            border-color: var(--color-border);
+        }
+
+        .button--secondary:hover {
+            border-color: var(--color-text-primary);
+        }
+
+        .button--success {
+            background-color: var(--color-success);
+            color: var(--color-surface);
+            border-color: var(--color-success);
+        }
+
+        .button--success:hover {
+            background-color: #1F3910;
+        }
+
+        .button--small {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: var(--space-xs);
+            flex-wrap: wrap;
+        }
+
+        /* === INPUTS === */
+        .input {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 15px;
+            font-family: var(--font-sans);
+            color: var(--color-text-primary);
+            background-color: var(--color-surface);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--border-radius);
+            transition: border-color var(--transition-speed) var(--transition-timing);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--color-text-primary);
+        }
+
+        .input::placeholder {
+            color: #999999;
+        }
+
+        .textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: var(--line-height-body);
+        }
+
+        .input-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: var(--space-xs);
+        }
+
+        .input-group {
+            margin-bottom: var(--space-md);
+        }
+
+        /* === PROOF FOOTER === */
+        .proof-footer {
+            background-color: var(--color-surface);
+            border-top: var(--border-width) solid var(--color-border);
+            padding: var(--space-lg);
+            position: sticky;
+            bottom: 0;
+        }
+
+        .proof-footer__container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .proof-footer__title {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+        }
+
+        .proof-checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .proof-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            padding: var(--space-sm);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--border-radius);
+            background-color: #FAFAF9;
+        }
+
+        .proof-item__checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-border);
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            cursor: pointer;
+            transition: all var(--transition-speed) var(--transition-timing);
+        }
+
+        .proof-item__checkbox--checked {
+            background-color: var(--color-success);
+            border-color: var(--color-success);
+            position: relative;
+        }
+
+        .proof-item__checkbox--checked::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+        }
+
+        .proof-item__content {
+            flex: 1;
+        }
+
+        .proof-item__label {
+            font-weight: 500;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .proof-item__input {
+            margin-top: var(--space-xs);
+        }
+
+        /* === ERROR STATES === */
+        .error-message {
+            background-color: #FEF2F2;
+            border: var(--border-width) solid #DC2626;
+            border-radius: var(--border-radius);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .error-message__title {
+            font-weight: 600;
+            color: #DC2626;
+            margin-bottom: var(--space-xs);
+        }
+
+        .error-message__description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666666;
+        }
+
+        /* === EMPTY STATES === */
+        .empty-state {
+            text-align: center;
+            padding: var(--space-xl);
+        }
+
+        .empty-state__icon {
+            font-size: 48px;
+            margin-bottom: var(--space-md);
+            opacity: 0.3;
+        }
+
+        .empty-state__title {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+
+        .empty-state__description {
+            color: #666666;
+            margin-bottom: var(--space-md);
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* === TYPOGRAPHY SYSTEM === */
+        .text-headline-large {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .text-headline {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        .text-title {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .text-body {
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: var(--text-max-width);
+        }
+
+        .text-small {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .text-muted {
+            color: #666666;
+        }
+
+        /* === BADGE COMPONENT === */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            border: var(--border-width) solid;
+        }
+
+        .badge--success {
+            color: var(--color-success);
+            border-color: var(--color-success);
+            background-color: #F0F7ED;
+        }
+
+        .badge--warning {
+            color: var(--color-warning);
+            border-color: var(--color-warning);
+            background-color: #FEF9E7;
+        }
+
+        .badge--neutral {
+            color: #666666;
+            border-color: var(--color-border);
+            background-color: #FAFAF9;
+        }
+
+        /* === DIVIDER === */
+        .divider {
+            height: var(--border-width);
+            background-color: var(--color-border);
+            margin: var(--space-lg) 0;
+            border: none;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1024px) {
+            .workspace-container {
+                flex-direction: column;
+            }
+
+            .primary-workspace {
+                flex: 1;
+            }
+
+            .secondary-panel {
+                flex: 1;
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-container">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <div class="top-bar__project">Elevate UI System</div>
+            <div class="top-bar__progress">Step 1 / 5</div>
+            <div class="top-bar__status top-bar__status--in-progress">In Progress</div>
+        </div>
+
+        <!-- CONTEXT HEADER -->
+        <div class="context-header">
+            <h1 class="context-header__headline">Design System Documentation</h1>
+            <p class="context-header__subtext">A comprehensive guide to implementing calm, intentional interfaces with consistent components and predictable behavior.</p>
+        </div>
+
+        <!-- WORKSPACE + PANEL -->
+        <div class="workspace-container">
+            <!-- PRIMARY WORKSPACE (70%) -->
+            <div class="primary-workspace">
+                <div class="card">
+                    <h2 class="card__title">Design Philosophy</h2>
+                    <div class="card__content">
+                        <p>Elevate UI System embodies four core principles: calm, intentional, coherent, and confident. Every component serves a purpose. Every spacing decision follows the system. Every interaction feels predictable and trustworthy.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Color System</h2>
+                    <div class="card__content">
+                        <p style="margin-bottom: var(--space-md);">The system uses exactly four colors to maintain visual restraint and clarity:</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-md);">
+                            <div>
+                                <div style="width: 100%; height: 80px; background-color: var(--color-background); border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius); margin-bottom: var(--space-xs);"></div>
+                                <div style="font-size: 14px; font-weight: 500;">Background</div>
+                                <div style="font-size: 13px; color: #666666;">#F7F6F3</div>
+                            </div>
+                            <div>
+                                <div style="width: 100%; height: 80px; background-color: var(--color-text-primary); border-radius: var(--border-radius); margin-bottom: var(--space-xs);"></div>
+                                <div style="font-size: 14px; font-weight: 500;">Primary Text</div>
+                                <div style="font-size: 13px; color: #666666;">#111111</div>
+                            </div>
+                            <div>
+                                <div style="width: 100%; height: 80px; background-color: var(--color-accent); border-radius: var(--border-radius); margin-bottom: var(--space-xs);"></div>
+                                <div style="font-size: 14px; font-weight: 500;">Accent</div>
+                                <div style="font-size: 13px; color: #666666;">#8B0000</div>
+                            </div>
+                            <div>
+                                <div style="width: 100%; height: 80px; background-color: var(--color-success); border-radius: var(--border-radius); margin-bottom: var(--space-xs);"></div>
+                                <div style="font-size: 14px; font-weight: 500;">Success</div>
+                                <div style="font-size: 13px; color: #666666;">#2D5016</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Typography</h2>
+                    <div class="card__content">
+                        <div style="margin-bottom: var(--space-lg);">
+                            <h1 class="text-headline-large" style="margin-bottom: var(--space-sm);">Headline Large</h1>
+                            <p style="font-size: 14px; color: #666666;">Crimson Pro, 42px, weight 600</p>
+                        </div>
+                        
+                        <div style="margin-bottom: var(--space-lg);">
+                            <h2 class="text-headline" style="margin-bottom: var(--space-sm);">Headline</h2>
+                            <p style="font-size: 14px; color: #666666;">Crimson Pro, 32px, weight 600</p>
+                        </div>
+                        
+                        <div style="margin-bottom: var(--space-lg);">
+                            <h3 class="text-title" style="margin-bottom: var(--space-sm);">Title</h3>
+                            <p style="font-size: 14px; color: #666666;">Crimson Pro, 24px, weight 600</p>
+                        </div>
+                        
+                        <div>
+                            <p class="text-body" style="margin-bottom: var(--space-sm);">Body text uses a clean sans-serif at 17px with generous line-height of 1.7. Text blocks never exceed 720px width to maintain comfortable reading. This creates natural breathing room and prevents eye strain during extended reading sessions.</p>
+                            <p style="font-size: 14px; color: #666666;">Inter, 17px, line-height 1.7</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Spacing System</h2>
+                    <div class="card__content">
+                        <p style="margin-bottom: var(--space-md);">Consistent spacing scale prevents visual drift:</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+                            <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                <div style="width: 8px; height: 8px; background-color: var(--color-text-primary);"></div>
+                                <span style="font-weight: 500;">XS: 8px</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                <div style="width: 16px; height: 16px; background-color: var(--color-text-primary);"></div>
+                                <span style="font-weight: 500;">SM: 16px</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                <div style="width: 24px; height: 24px; background-color: var(--color-text-primary);"></div>
+                                <span style="font-weight: 500;">MD: 24px</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                <div style="width: 40px; height: 40px; background-color: var(--color-text-primary);"></div>
+                                <span style="font-weight: 500;">LG: 40px</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--space-md);">
+                                <div style="width: 64px; height: 64px; background-color: var(--color-text-primary);"></div>
+                                <span style="font-weight: 500;">XL: 64px</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Buttons</h2>
+                    <div class="card__content">
+                        <div class="button-group" style="margin-bottom: var(--space-md);">
+                            <button class="button button--primary">Primary Action</button>
+                            <button class="button button--secondary">Secondary Action</button>
+                            <button class="button button--success">Success Action</button>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button class="button button--primary button--small">Small Primary</button>
+                            <button class="button button--secondary button--small">Small Secondary</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Form Inputs</h2>
+                    <div class="card__content">
+                        <div class="input-group">
+                            <label class="input-label">Email Address</label>
+                            <input type="email" class="input" placeholder="your@email.com">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">Project Description</label>
+                            <textarea class="input textarea" placeholder="Describe your project..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Badges</h2>
+                    <div class="card__content">
+                        <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                            <span class="badge badge--success">Completed</span>
+                            <span class="badge badge--warning">In Progress</span>
+                            <span class="badge badge--neutral">Not Started</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Error States</h2>
+                    <div class="card__content">
+                        <div class="error-message">
+                            <div class="error-message__title">Build Failed</div>
+                            <div class="error-message__description">The deployment could not complete because the environment variable API_KEY is missing. Add this variable in your project settings, then try again.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card__title">Empty States</h2>
+                    <div class="card__content">
+                        <div class="empty-state">
+                            <div class="empty-state__icon">📋</div>
+                            <h3 class="empty-state__title">No Projects Yet</h3>
+                            <p class="empty-state__description">Create your first project to get started building with Elevate UI System.</p>
+                            <button class="button button--primary">Create Project</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECONDARY PANEL (30%) -->
+            <div class="secondary-panel">
+                <div class="panel-section">
+                    <h3 class="panel-section__title">Step Explanation</h3>
+                    <p class="panel-section__text">Review the design system components and ensure you understand the spacing scale, color palette, and typography hierarchy.</p>
+                </div>
+
+                <div class="panel-section">
+                    <h3 class="panel-section__title">Copy Prompt</h3>
+                    <div class="prompt-box">Use the Elevate UI System spacing scale: 8px, 16px, 24px, 40px, 64px. Never use random spacing values.</div>
+                    <div class="button-group">
+                        <button class="button button--secondary button--small">Copy</button>
+                        <button class="button button--primary button--small">Build in Lovable</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3 class="panel-section__title">Actions</h3>
+                    <div class="button-group" style="flex-direction: column; width: 100%;">
+                        <button class="button button--success" style="width: 100%;">✓ It Worked</button>
+                        <button class="button button--secondary" style="width: 100%;">⚠ Report Error</button>
+                        <button class="button button--secondary" style="width: 100%;">📸 Add Screenshot</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROOF FOOTER -->
+        <div class="proof-footer">
+            <div class="proof-footer__container">
+                <h3 class="proof-footer__title">Proof of Completion</h3>
+                <div class="proof-checklist">
+                    <div class="proof-item">
+                        <div class="proof-item__checkbox"></div>
+                        <div class="proof-item__content">
+                            <div class="proof-item__label">UI Built</div>
+                            <input type="text" class="input input--small proof-item__input" placeholder="Screenshot URL or description" style="font-size: 14px; padding: 6px 10px;">
+                        </div>
+                    </div>
+                    
+                    <div class="proof-item">
+                        <div class="proof-item__checkbox"></div>
+                        <div class="proof-item__content">
+                            <div class="proof-item__label">Logic Working</div>
+                            <input type="text" class="input input--small proof-item__input" placeholder="Verification details" style="font-size: 14px; padding: 6px 10px;">
+                        </div>
+                    </div>
+                    
+                    <div class="proof-item">
+                        <div class="proof-item__checkbox proof-item__checkbox--checked"></div>
+                        <div class="proof-item__content">
+                            <div class="proof-item__label">Test Passed</div>
+                            <input type="text" class="input input--small proof-item__input" placeholder="Test results" style="font-size: 14px; padding: 6px 10px;" value="All design system tokens validated">
+                        </div>
+                    </div>
+                    
+                    <div class="proof-item">
+                        <div class="proof-item__checkbox"></div>
+                        <div class="proof-item__content">
+                            <div class="proof-item__label">Deployed</div>
+                            <input type="text" class="input input--small proof-item__input" placeholder="Deployment URL" style="font-size: 14px; padding: 6px 10px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple checkbox interaction for demonstration
+        document.querySelectorAll('.proof-item__checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                this.classList.toggle('proof-item__checkbox--checked');
+            });
+        });
+    </script>
+</body>
+</html>

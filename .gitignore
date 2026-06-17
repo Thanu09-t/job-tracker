@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+job-tracker-app/node_modules/
+
+# Production Build
+dist/
+job-tracker-app/dist/
+build/
+
+# SQLite Databases & Temp DB files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+job-tracker-app/data/*.db
+job-tracker-app/data/*.db-journal
+job-tracker-app/data/*.db-shm
+job-tracker-app/data/*.db-wal
+job-tracker-app/test.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# IDE / Editor configuration files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS metadata
+.DS_Store
+Thumbs.db

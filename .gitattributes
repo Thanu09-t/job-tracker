@@ -1,0 +1,21 @@
+# Handle line endings automatically for files detected as text
+* text=auto
+
+# Normalize line endings to LF on check-in for common text files
+*.js text eol=lf
+*.jsx text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Explicitly declare binary files to prevent Git from attempting modification
+*.db binary
+*.sqlite binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
